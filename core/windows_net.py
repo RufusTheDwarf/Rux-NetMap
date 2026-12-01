@@ -6,7 +6,7 @@ Windows. Les buffers reçus restent en vie jusqu’à la fin de chaque parcours.
 import ctypes as C
 import os
 import socket
-from ipaddress import IPv4Address, IPv4Interface
+from ipaddress import IPv4Address, IPv4Interface, IPv4Network
 from uuid import UUID
 
 from core.models import Adapter
@@ -180,9 +180,14 @@ class WindowsNet:
         code = self._route(ptr(luid), adapter.index, ptr(src), ptr(dst), 0, ptr(route), ptr(best))
         if code:
             raise _error(code)
-        return (route.luid == adapter.luid and route.index == adapter.index and
-                route.prefix.length > 0 and route.next_hop.ip == IPv4Address(0) and
-                best.ip == adapter.address.ip)
+        prefix = route.prefix.address.ip
+        if (route.luid != adapter.luid or route.index != adapter.index or
+                best.ip != adapter.address.ip or prefix is None or
+                not 1 <= route.prefix.length <= 32):
+            return False
+        # A local next hop can be IPv4 0.0.0.0 or an entirely zero SOCKADDR_INET.
+        direct = route.next_hop.ip == IPv4Address(0) or not any(bytes(route.next_hop))
+        return direct and ip in IPv4Network((prefix, route.prefix.length), strict=False)
 
     def arp(self, adapter: Adapter, ip: IPv4Address) -> str | None:
         row = Neighbor()

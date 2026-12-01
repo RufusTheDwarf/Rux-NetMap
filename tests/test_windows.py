@@ -38,16 +38,26 @@ class WindowsABITests(unittest.TestCase):
 
     def test_only_on_link_route_with_right_source_and_interface(self):
         api = object.__new__(win.WindowsNet)
-        hop = "0.0.0.0"
+        hop = win.Inet.from_ip(IP("0.0.0.0"))
+        prefix = win.Inet.from_ip(IP("192.168.42.0"))
         def route(luid, index, src, dst, options, out, best):
             row = C.cast(out, C.POINTER(win.RouteRow)).contents
             row.luid, row.index, row.prefix.length = ADAPTER.luid, index, 24
-            row.next_hop = win.Inet.from_ip(IP(hop))
+            row.next_hop = hop
+            row.prefix.address = prefix
             C.memmove(best, src, C.sizeof(win.Inet))
             return 0
         api._route = route
         self.assertTrue(api.on_link(ADAPTER, IP("192.168.42.2")))
-        hop = "192.168.42.1"
+        hop = win.Inet()  # Unspecified next hop, including the address family.
+        self.assertTrue(api.on_link(ADAPTER, IP("192.168.42.2")))
+        hop.v6[15] = 1  # An unknown address family with data must fail closed.
+        self.assertFalse(api.on_link(ADAPTER, IP("192.168.42.2")))
+        hop = win.Inet.from_ip(IP("192.168.42.1"))
+        self.assertFalse(api.on_link(ADAPTER, IP("192.168.42.2")))
+
+        hop = win.Inet()
+        prefix = win.Inet.from_ip(IP("192.168.99.0"))
         self.assertFalse(api.on_link(ADAPTER, IP("192.168.42.2")))
 
     def test_icmp_native_buffer_and_reply_source(self):
