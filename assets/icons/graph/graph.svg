@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Graph: the seven bridges of Euler, two pairs of them parallel</title>
+  <path fill="none" stroke="#408598" stroke-width="4" d="M14 9C8 13 5 16.75 5 20.5C5 24.25 8 28 14 32C8 36 5 39.75 5 43.5C5 47.25 8 51 14 55M14 9C20 13 23 16.75 23 20.5C23 24.25 20 28 14 32C20 36 23 39.75 23 43.5C23 47.25 20 51 14 55M14 9L55 32M14 32H55M14 55L55 32"/>
+  <g fill="#0f9f86"><circle cx="14" cy="9" r="7"/><circle cx="14" cy="32" r="7"/><circle cx="14" cy="55" r="7"/><circle cx="55" cy="32" r="7"/></g>
+</svg>

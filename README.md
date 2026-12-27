@@ -1,174 +1,194 @@
-<!-- RUX NetMap · Onlyrutsuu -->
-<p align="center"><img src="docs/images/header.svg" width="100%" alt="RUX NetMap · Inventaire IPv4 du réseau local" /></p>
-
 <p align="center">
-  <strong><a href="https://github.com/RufusTheDwarf/Rux-NetMap/releases/latest/download/RUX.exe">Télécharger RUX.exe pour Windows x64</a></strong>
-  &nbsp;·&nbsp; <a href="https://github.com/RufusTheDwarf/Rux-NetMap/releases/latest/download/RUX.exe.sha256">SHA-256</a>
-  &nbsp;·&nbsp; <a href="https://github.com/RufusTheDwarf/Rux-NetMap/releases">Toutes les versions</a>
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="assets/header/header-light.svg" />
+    <img src="assets/header/header.svg" width="100%" alt="Rux-NetMap, Network Engineering Workstation" />
+  </picture>
 </p>
 
-<p align="center">
-  <a href="https://github.com/RufusTheDwarf/Rux-NetMap/releases"><img alt="Dernière version publique" src="https://img.shields.io/github/v/release/RufusTheDwarf/Rux-NetMap?label=version&amp;color=14675e&amp;style=flat" /></a>
-  <a href="https://github.com/RufusTheDwarf/Rux-NetMap/actions/workflows/windows.yml"><img alt="État du build Windows" src="https://github.com/RufusTheDwarf/Rux-NetMap/actions/workflows/windows.yml/badge.svg?branch=main" /></a>
-  <a href="LICENSE"><img alt="Licence MIT du projet" src="https://img.shields.io/badge/licence-MIT-315163?style=flat" /></a>
-</p>
-
-RUX montre quels appareils répondent sur ton réseau local. Choisis l’interface Ethernet ou Wi-Fi, confirme la plage IPv4, puis consulte les résultats sur une carte ou dans une table exportable. L’application fonctionne avec un compte Windows standard et embarque Python, Qt et son registre de fabricants.
+<h1 align="center">Rux-NetMap // Network Engineering Workstation</h1>
 
 <p align="center">
-  <a href="#demarrage">Premier scan</a> · <a href="#carte">Carte</a> · <a href="#exports">Exports</a> · <a href="#build">Build Windows</a> · <a href="#depannage">Dépannage</a> · <a href="docs/TECHNIQUE.md">Référence technique</a>
+  <a href="https://github.com/RufusTheDwarf/Rux-NetMap/releases"><img alt="Published release" src="https://img.shields.io/github/v/release/RufusTheDwarf/Rux-NetMap?label=release&amp;color=14675e&amp;style=flat" /></a>
+  <a href="https://github.com/RufusTheDwarf/Rux-NetMap/actions/workflows/tests.yml"><img alt="Tests" src="https://github.com/RufusTheDwarf/Rux-NetMap/actions/workflows/tests.yml/badge.svg?branch=main" /></a>
+  <img alt="Python 3.11 to 3.14" src="https://img.shields.io/badge/python-3.11%20to%203.14-315163?style=flat" />
+  <img alt="Windows and Linux" src="https://img.shields.io/badge/system-Windows%20%7C%20Linux-315163?style=flat" />
+  <a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-315163?style=flat" /></a>
 </p>
 
-<a id="demarrage"></a>
-<h2 align="center">Démarrage // Ton premier scan</h2>
+Rux-NetMap discovers the devices of a network, identifies them, draws how they are connected, and keeps their history. It
+verifies the security settings that can be seen from the network, helps to find the cause of a failure, and writes reports. It
+runs on your computer, without account, cloud or telemetry, in a window or in a terminal, in English and in French.
 
-1. Sous Windows 10 ou 11 x64, télécharge **RUX.exe** en haut de cette page et ouvre-le. Le même fichier se trouve dans **Releases → Assets → RUX.exe**.
-2. Dans **Inventaire**, choisis la carte reliée au réseau à inventorier. Si tu utilises une VM, vérifie le nom de la carte et son adresse IPv4.
-3. Vérifie le CIDR. Par exemple, pour tester une petite partie de `192.168.1.0/24`, entre `192.168.1.0/28`. Cette tranche couvre les hôtes `.1` à `.14`.
-4. Clique sur **Lancer le scan**. Le dialogue indique l’interface, la plage, le délai et les méthodes. Confirme uniquement si tu es autorisé à inventorier ce réseau.
-5. Suis la progression dans **Inventaire** ou **Carte du réseau**. **Annuler** conserve les observations déjà obtenues. **Journal** donne le détail d’un résultat partiel.
+It is made for the people who are responsible for a network: a homelab, a small company, a school, a workshop, a customer.
 
-<a id="carte"></a>
-<h2 align="center">Carte // Retrouver un appareil</h2>
+> **Version 2 is in preparation.** The sources of this branch are version 2.0.0rc1. The published release is still 1.1.0, an
+> older and much smaller program for Windows. See the [changelog](CHANGELOG.md).
 
-Chaque case représente une adresse de la plage confirmée. Le nombre affiché est le dernier octet de l’IPv4. Un point plein indique une réponse ou la présence du poste local. Une case sans observation peut appartenir à un appareil silencieux ou à une adresse que le scan n’a pas encore traitée.
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="docs/images/topology-light.png" />
+    <img src="docs/images/topology-dark.png" width="100%" alt="The Cables view: a core switch, two access switches and their devices. Solid lines are confirmed links, dashed lines are deduced ones. Eleven devices are listed as physical position unknown." />
+  </picture>
+</p>
+<p align="center"><sub>The real interface with the demonstration network. None of these devices exists.</sub></p>
 
-Sélectionne une case pour lire l’IP complète et les informations disponibles. **Voir dans l’inventaire** sélectionne l’appareil dans la table, même si un filtre le masquait. Ouvrir la carte ne déclenche aucune requête réseau supplémentaire.
+<h2 align="center">Functions // What It Does</h2>
 
-<p align="center"><img src="docs/images/carte.svg" width="900" alt="Fenêtre de RUX 1.1.0 en français. Sept appareils sont observés dans la plage 192.168.42.0/26. La case de l’appareil 192.168.42.10 est sélectionnée." /></p>
-<p align="center"><em>Interface réelle de RUX 1.1.0 avec les données d’un réseau de démonstration.</em></p>
+| Function | Content |
+|---|---|
+| **Discovery** | ARP, IPv6 Neighbor Discovery, ICMP, DNS, mDNS, SSDP, NetBIOS, SNMPv3, traceroute, and Nmap when it is installed. Seven profiles, from a passive reading to a configuration audit |
+| **Identification** | Vendor, model, system and type, each one with its source, its date and its confidence. 22 types from readable rules |
+| **Inventory** | One sheet per device that survives a change of address. Notes, tags, owners, corrections by hand |
+| **Topology** | Physical links, segments and routes, from LLDP, CDP, forwarding tables and your declarations. SVG, PNG and GraphML exports |
+| **Security** | Cleartext protocols, certificates, old versions, exposed services, end of support, your own policies. Published vulnerabilities compared offline |
+| **Diagnostics** | Eleven symptoms with their sequence of checks, single measurements, throughput with iPerf3, optional monitoring |
+| **Traffic** | Analysis of captures: conversations, delays, retransmissions, DNS, DHCP, neighbours. Headers only, never the content |
+| **History** | Timeline and comparison of two moments, or of two files |
+| **Reports** | HTML, PDF, Markdown, JSON and CSV, complete or anonymous |
+| **Files** | Imports from Nmap, NetBox, CSV, JSON, captures and `snmpwalk`. Exports for NetBox, Graphviz, Gephi and spreadsheets |
 
-<a id="exports"></a>
-<h2 align="center">Inventaire // Lire et exporter les résultats</h2>
+<h2 align="center">Honesty // It Says How It Knows</h2>
 
-| Information | Comment RUX l’obtient |
-| :--- | :--- |
-| IP, méthode, MAC | Le poste local est identifié directement. Pour les autres cibles, RUX essaie ARP puis ICMP. La MAC apparaît si elle est disponible. |
-| Nom DNS, fabricant présumé | Cache DNS ou requête PTR vers un serveur éligible de la plage. Recherche du préfixe MAC dans le registre OUI embarqué. |
-| Premier vu, dernier vu | L’historique SQLite associe la MAC au réseau. Une observation sans MAC reste propre au scan courant. |
-| Ports TCP | Seulement si l’option est cochée. RUX tente une connexion aux ports 80 et 443 des hôtes observés. Un délai expiré est affiché comme indéterminé. |
+Many tools show a guess like a fact. Here, every value answers the question "how do you know?".
 
-Clique sur un en-tête pour trier ou saisis une IP, un nom ou une MAC pour filtrer la table. **Exporter** enregistre toutes les observations du scan courant. Le **CSV** contient une ligne de résumé et une ligne par appareil, en UTF-8 avec séparateur point-virgule. Le **JSON** conserve les paramètres du scan et les états de chaque port testé. L’interface affiche l’heure locale et les exports utilisent UTC.
+- A link is **confirmed**, **inferred** or **declared by you**, with a different line. A device whose cable is unknown is listed as
+  such, never attached to a switch for the beauty of the drawing.
+- A value is confirmed, of high confidence, probable, of low confidence, unknown or **conflicting**. The claims that lost stay
+  visible.
+- No device type is ever decided from one open port. No vulnerability is declared from a version alone.
+- A device that does not answer is "not observed". It is not deleted, and it is not "offline" if nobody asked it.
 
-<details>
-<summary>Voir un exemple de ligne du tableau JSON devices</summary>
+<h2 align="center">Safety // Nothing Leaves Without You</h2>
 
-```json
-{
-  "ip": "192.168.42.10",
-  "mac": "00:50:56:00:00:0A",
-  "hostname": "poste-demo.lan",
-  "vendor": "VMware, Inc.",
-  "method": "ARP",
-  "latency_ms": null,
-  "first_seen": "2026-11-24T09:00:00.000Z",
-  "last_seen": "2026-11-24T09:04:12.240Z",
-  "ports": []
-}
-```
+1. You declare the networks that you are allowed to contact. Everything else is refused.
+2. Each scan shows its exact plan first: addresses, methods, traffic, risks, and the command given to Nmap.
+3. Your confirmation is valid for this plan, once. Each destination is checked again before each request.
 
-Cet exemple correspond à un scan avec le contrôle TCP désactivé. Le document complet contient aussi `schema_version`, `application` et `scan`.
+There is no exploitation, no password guessing, no default community string and no evasion. A new network is reported, never
+scanned by itself. The complete list of what the program sends, and to whom, is in the
+[security model](docs/SECURITY_MODEL.md).
 
-</details>
+<h2 align="center">Installation // From the Sources</h2>
 
-<h2 align="center">Périmètre // Réseau et données locales</h2>
+Until version 2 is published, install it from this repository. Python 3.11 or later is needed.
 
-| Réglage | Comportement |
-| :--- | :--- |
-| Adresses acceptées | Sous-réseaux de `10.0.0.0/8`, `172.16.0.0/12` ou `192.168.0.0/16` directement connectés à la carte choisie. Une route passant par une passerelle est refusée. |
-| Taille et concurrence | 256 adresses au maximum dans le CIDR, huit tâches simultanées au maximum. Les préfixes `/31` et `/32` sont pris en charge. |
-| Options initiales | DNS local activé, TCP désactivé. Délai ICMP, TCP et DNS de 650 ms, réglable de 100 à 3 000 ms. Windows gère le délai ARP. |
-| Historique et logs | `%LOCALAPPDATA%\RUX\inventory.sqlite3` et `%LOCALAPPDATA%\RUX\rux.log`. Rotation du journal à 1 Mio avec trois archives. |
-
-La veille, un pare-feu, l’isolation Wi-Fi ou la séparation en VLAN peuvent masquer des appareils. Un proxy ARP peut répondre pour plusieurs IP. La carte représente les adresses observées sur le segment. Le câblage physique et les liens entre commutateurs restent inconnus.
-
-<a id="build"></a>
-<h2 align="center">Développement // Tester et construire RUX.exe</h2>
-
-Pour utiliser la version distribuée, le téléchargement de l’exécutable suffit. Pour modifier le projet, prépare **Git** et **Python 3.12 x64** sous Windows. Le projet accepte Python 3.11 à 3.14.
-
-```powershell
+```bash
 git clone https://github.com/RufusTheDwarf/Rux-NetMap.git
 cd Rux-NetMap
-py -3.12 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install ".[build]"
-.\.venv\Scripts\python.exe main.py
+python -m venv .venv
+.venv/bin/pip install ".[all]"
+.venv/bin/rux-netmap
 ```
 
-Lance ensuite les tests seuls ou le build complet dans PowerShell.
+On Windows the programs are in `.venv\Scripts`. The command line alone needs no dependency: `pip install .` is enough on a
+server. [INSTALLATION.md](docs/INSTALLATION.md) describes the packages, their verification and the optional programs.
 
-```powershell
-.\.venv\Scripts\python.exe -m unittest discover -s tests -v
-.\Build-RUX.cmd
+Nmap and Npcap are never delivered nor downloaded, because of their licences. Rux-NetMap uses the version that you installed,
+and works without it.
+
+<h2 align="center">First Steps // Window or Terminal</h2>
+
+In the window, choose **Look at a demonstration** to discover the program without a network, or **New workspace** for yours.
+
+```bash
+ruxnetmap doctor
 ```
 
-| Fichier produit | Contenu |
-| :--- | :--- |
-| `dist\RUX.exe` | Application x64 autonome empaquetée par PyInstaller. |
-| `dist\RUX.exe.sha256` | Empreinte du binaire généré. |
-| `.pyi-work\self-test.json` | Rapport de démarrage du binaire, versions Qt et Python, interfaces et registre OUI. |
-
-Le [workflow Windows](.github/workflows/windows.yml) exécute le même build dans GitHub Actions. Il lance l’interface empaquetée, vérifie la ressource de version Windows et conserve les résultats dans l’artefact **RUX-Windows-x64**. Le code de la version 1.1.0 a passé 47 tests sur Windows Server 2022 x64. Les tests de découverte utilisent un réseau simulé et le test Windows énumère les interfaces du runner.
-
-<details>
-<summary>Vérifier le fichier téléchargé ou lancer son auto-test</summary>
-
-Télécharge `RUX.exe` et `RUX.exe.sha256` de la même release dans un dossier où ton compte peut écrire. Ouvre PowerShell dans ce dossier.
-
-```powershell
-$attendu = ((Get-Content .\RUX.exe.sha256 -Raw).Trim() -split '\s+')[0]
-(Get-FileHash .\RUX.exe -Algorithm SHA256).Hash -eq $attendu
-(Get-Item .\RUX.exe).VersionInfo | Select-Object CompanyName, ProductVersion
-$p = Start-Process .\RUX.exe -ArgumentList '--self-test','rux-verification.json' -Wait -PassThru
-$p.ExitCode
-Get-Content .\rux-verification.json
+```bash
+ruxnetmap workspace create Office --scope 192.168.1.0/24
 ```
 
-La comparaison doit afficher `True`, l’auteur indiqué est **Onlyrutsuu**, et l’auto-test doit finir avec le code `0` et `"ok": true`. Le binaire publié est distribué sans certificat Authenticode.
+```bash
+ruxnetmap discover --profile standard
+```
 
-</details>
+```bash
+ruxnetmap findings
+```
 
-<h2 align="center">Architecture // Du scan à la carte</h2>
+```bash
+ruxnetmap report audit.html
+```
 
-Les quatre agents sont des modules Python locaux. PySide6 fournit les vues et les signaux entre le moteur et l’interface. PyInstaller regroupe le programme, Qt et le registre OUI dans un exécutable.
+Every command accepts `--json` for scripts, and has a stable exit code. The [command line guide](docs/CLI.md) and the
+[user guide](docs/USER_GUIDE.md) show the rest.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="docs/images/dashboard-light.png" />
+    <img src="docs/images/dashboard-dark.png" width="100%" alt="The dashboard: devices observed, open services, findings, recent changes, certificates to renew, perimeter tested, then charts and lists." />
+  </picture>
+</p>
+
+<h2 align="center">Architecture // One Engine, Two Front Ends</h2>
 
 ```mermaid
-flowchart TD
-  A["Périmètre confirmé dans la GUI"] --> B["Agent Orchestrateur"]
-  B --> C["Agent Découverte"]
-  C -->|Hôte observé| D["Agent Identification"]
-  D --> E["Observation enrichie"]
-  E --> F["Historique SQLite"]
-  E --> G["Table et carte"]
-  E --> H["Agent Rapport"]
-  H --> I["CSV ou JSON"]
+flowchart LR
+  you([You]) --> scope[Perimeter and plan] --> guard[Guard]
+  guard --> probes[Native probes, Nmap, SNMP]
+  files[Imports and captures] --> runs
+  probes --> runs[(Observations, never modified)]
+  runs --> correlation[Identity and correlation] --> inventory[(Inventory)]
+  inventory --> audit[Audit and vulnerabilities]
+  inventory --> map[Topology]
+  inventory & audit & map --> front[Window, command line, reports]
 ```
 
-| Dossier | Rôle |
-| :--- | :--- |
-| [agents/](agents/) · [skills/](skills/) | Cycle de scan, découverte, enrichissement, exports et journalisation. |
-| [core/](core/) | Périmètre et consentement, appels Windows, modèles, configuration et historique. |
-| [gui/](gui/) | Inventaire, carte IPv4, confirmation, journal et écran À propos. |
-| [data/](data/) · [build/](build/) | Registre OUI et notices, icône, configuration PyInstaller et métadonnées Windows. |
-| [tests/](tests/) | Tests des agents, des skills, de l’interface, du stockage et des API Windows. |
+The engine and the command line only use the standard library of Python. The interface uses Qt. Each workspace is one SQLite
+database, so two customers never share a file. See [ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
-Les entrées, sorties et erreurs de chaque skill sont documentées dans la [référence technique](docs/TECHNIQUE.md).
+<h2 align="center">Compatibility // What Was Really Tested</h2>
 
-<a id="depannage"></a>
-<h2 align="center">Dépannage // Les cas courants</h2>
+| System | State |
+|---|---|
+| Linux x86_64 | Developed and tested, with real packets in an isolated laboratory |
+| Windows 11 x64 | Native functions written and covered by unit tests. Not yet run on a real computer in version 2 |
+| macOS, ARM64 | Not supported |
 
-| Ce que tu vois | Quoi vérifier |
-| :--- | :--- |
-| Du Python ou un ZIP « Source code » | Ouvre [la dernière release](https://github.com/RufusTheDwarf/Rux-NetMap/releases/latest), déplie **Assets** et choisis **RUX.exe**. |
-| « Aucune interface IPv4 privée active » | Connecte la carte Ethernet ou Wi-Fi voulue, vérifie son IPv4 avec `ipconfig` et clique sur **Actualiser**. |
-| Une plage refusée | Utilise l’adresse réseau exacte du CIDR, sur le segment de l’interface. Pour un grand LAN, choisis un `/24` ou une tranche plus petite. |
-| Peu d’appareils ou des fabricants inconnus | Consulte **Journal**. Un hôte peut être en veille ou isolé. Une MAC aléatoire ou un préfixe inconnu peut laisser le fabricant vide. |
-| Un scan annulé ou partiel | Le journal précise la cause. Les appareils déjà observés restent consultables dans la carte et exportables. |
+Other limits are gathered in [LIMITATIONS.md](docs/LIMITATIONS.md). Read them before you rely on a result.
 
-Pour d’autres besoins d’inventaire sur un réseau autorisé, [Nmap](https://nmap.org/book/man.html) propose davantage de méthodes et [arp-scan](https://github.com/royhills/arp-scan) se concentre sur la découverte ARP locale.
+<h2 align="center">Documentation // Where to Read More</h2>
 
-<h2 align="center">Crédits // Code et dépendances</h2>
+| Subject | Pages |
+|---|---|
+| Use | [User guide](docs/USER_GUIDE.md), [command line](docs/CLI.md), [troubleshooting](docs/TROUBLESHOOTING.md), [installation](docs/INSTALLATION.md) |
+| Understand | [Discovery](docs/DISCOVERY.md), [fingerprinting](docs/FINGERPRINTING.md), [topology](docs/TOPOLOGY.md), [vulnerabilities](docs/VULNERABILITY_CORRELATION.md), [sources](docs/SOURCES.md) |
+| Trust | [Security model](docs/SECURITY_MODEL.md), [limitations](docs/LIMITATIONS.md), [performance](docs/PERFORMANCE.md) |
+| Develop | [Architecture](docs/ARCHITECTURE.md), [test lab](docs/TEST_LAB.md), [packaging](docs/PACKAGING.md), [decisions](docs/project/DECISIONS.md) |
+| [Project plan](docs/project/MASTER_PLAN.md) | What is done, what was interrupted and what remains |
 
-**Onlyrutsuu** est l’auteur de RUX. Le code du projet est distribué sous [licence MIT](LICENSE). Les conditions du registre OUI et des composants embarqués figurent dans les [notices des tiers](data/NOTICE.txt).
+<h2 align="center">Test Lab // Practise Without Risk</h2>
 
-<p align="center"><img src="docs/images/footer.svg" width="100%" alt="RUX NetMap par Onlyrutsuu" /></p>
+The repository contains a complete simulated company: fourteen devices, three segments, a firewall and prepared problems. It
+runs in one container without any network access.
+
+```bash
+docker compose -f lab/compose.yaml run --rm lab
+```
+
+[TEST_LAB.md](docs/TEST_LAB.md) describes it. The tests of the project use the same laboratory.
+
+<h2 align="center">Roadmap // What Comes Next</h2>
+
+- Validation on real Windows computers, then the publication of version 2.
+- More switches and routers verified with their real tables.
+- Signed packages for Windows.
+
+<h2 align="center">Contributing // Reports and Changes</h2>
+
+A device that is badly identified is a useful report: give what the **Sources** section shows, without your real names and
+addresses. Read [CONTRIBUTING.md](CONTRIBUTING.md) before a change, and [SECURITY.md](SECURITY.md) to report a vulnerability in
+private.
+
+<h2 align="center">Licence // MIT</h2>
+
+Rux-NetMap is written by **Onlyrutsuu** and distributed under the [MIT licence](LICENSE). The components delivered with it keep
+their own licences, listed in the [third party notices](THIRD_PARTY_NOTICES.md). Thank you to the authors of Nmap, Wireshark,
+Qt, Python, SQLite and B612, and to the people who maintain the public registries and vulnerability data.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="assets/header/footer-light.svg" />
+    <img src="assets/header/footer.svg" width="100%" alt="Rux-NetMap by Onlyrutsuu" />
+  </picture>
+</p>

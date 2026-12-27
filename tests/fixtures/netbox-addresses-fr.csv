@@ -1,0 +1,5 @@
+Adresse IP,VRF,Statut,Rôle,Entité,Attribué,Nom DNS,Description,Interface,Parent
+192.168.42.2/24,Global,Actif,,,True,sw-core-01.example.net,,Vlan1,sw-core-01
+192.168.43.2/24,Global,Actif,,,True,,Administration,Vlan10,sw-core-01
+192.168.42.50/24,Global,Réservé,,,False,,Future imprimante,,
+192.168.42.51/24,Global,DHCP,,,False,badge.example.net,Lecteur de badge,,

@@ -1,0 +1,16 @@
+[Desktop Entry]
+Version=1.5
+Type=Application
+Name=Rux-NetMap
+GenericName=Network inventory and diagnostics
+GenericName[fr]=Inventaire et diagnostic du réseau
+Comment=Discover, document, diagnose and audit the networks you administer
+Comment[fr]=Découvrir, documenter, diagnostiquer et auditer les réseaux que vous administrez
+Keywords=network;scan;inventory;topology;map;audit;nmap;lldp;snmp;
+Keywords[fr]=réseau;scan;inventaire;topologie;carte;audit;nmap;lldp;snmp;
+Categories=Network;Monitor;Qt;
+Exec=rux-netmap
+Icon=rux-netmap
+Terminal=false
+StartupNotify=true
+StartupWMClass=Rux-NetMap

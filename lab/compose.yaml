@@ -1,0 +1,19 @@
+# docker compose -f lab/compose.yaml run --rm lab
+#
+# Everything happens inside one container. It creates its own network namespaces, which needs
+# administration rights inside the container, and it has no interface to the outside.
+services:
+  lab:
+    build:
+      context: ..
+      dockerfile: lab/Dockerfile
+    image: rux-netmap-lab
+    network_mode: none
+    privileged: true
+    hostname: operator
+    stdin_open: true
+    tty: true
+    volumes:
+      - lab-data:/data
+volumes:
+  lab-data:

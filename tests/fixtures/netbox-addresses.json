@@ -1,0 +1,97 @@
+{
+ "count": 3,
+ "next": null,
+ "previous": null,
+ "results": [
+  {
+   "id": 501,
+   "url": "https://netbox.example.net/api/ipam/ip-addresses/501/",
+   "display": "192.168.42.60/24",
+   "family": {
+    "value": 4,
+    "label": "IPv4"
+   },
+   "address": "192.168.42.60/24",
+   "description": "",
+   "dns_name": "git.example.net",
+   "status": {
+    "value": "active",
+    "label": "Active"
+   },
+   "tags": [],
+   "assigned_object_type": "virtualization.vminterface",
+   "assigned_object_id": 70,
+   "assigned_object": {
+    "id": 70,
+    "url": "https://netbox.example.net/api/virtualization/interfaces/70/",
+    "display": "eth0",
+    "name": "eth0",
+    "slug": "eth0",
+    "description": "",
+    "virtual_machine": {
+     "id": 7,
+     "url": "https://netbox.example.net/api/x/7/",
+     "display": "vm-git",
+     "name": "vm-git",
+     "slug": "vm-git",
+     "description": ""
+    }
+   }
+  },
+  {
+   "id": 502,
+   "url": "https://netbox.example.net/api/ipam/ip-addresses/502/",
+   "display": "192.168.42.61/24",
+   "family": {
+    "value": 4,
+    "label": "IPv4"
+   },
+   "address": "192.168.42.61/24",
+   "description": "",
+   "dns_name": "",
+   "status": {
+    "value": "active",
+    "label": "Active"
+   },
+   "tags": [],
+   "assigned_object_type": "virtualization.vminterface",
+   "assigned_object_id": 70,
+   "assigned_object": {
+    "id": 70,
+    "url": "https://netbox.example.net/api/virtualization/interfaces/70/",
+    "display": "eth0",
+    "name": "eth0",
+    "slug": "eth0",
+    "description": "",
+    "virtual_machine": {
+     "id": 7,
+     "url": "https://netbox.example.net/api/x/7/",
+     "display": "vm-git",
+     "name": "vm-git",
+     "slug": "vm-git",
+     "description": ""
+    }
+   }
+  },
+  {
+   "id": 503,
+   "url": "https://netbox.example.net/api/ipam/ip-addresses/503/",
+   "display": "192.168.42.62/24",
+   "family": {
+    "value": 4,
+    "label": "IPv4"
+   },
+   "address": "192.168.42.62/24",
+   "description": "",
+   "dns_name": "",
+   "status": {
+    "value": "deprecated",
+    "label": "Deprecated"
+   },
+   "tags": [],
+   "assigned_object_type": null,
+   "assigned_object_id": null,
+   "assigned_object": null
+  }
+ ]
+}

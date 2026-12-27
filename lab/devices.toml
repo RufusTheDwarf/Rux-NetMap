@@ -1,0 +1,144 @@
+# Synthetic network used by the lab. Nothing here describes a real installation.
+# The hardware addresses use registered prefixes so vendor identification can be exercised.
+
+[segments]
+office  = "192.168.50.0/24"
+servers = "192.168.60.0/24"
+plant   = "192.168.70.0/24"
+
+[[device]]
+name = "operator"
+segment = "office"
+ip = "192.168.50.100"
+mac = "00:50:56:4c:41:42"
+comment = "The computer that runs Rux-NetMap"
+
+[[device]]
+name = "gw-lab"
+router = true
+interfaces = { office = "192.168.50.1", servers = "192.168.60.1", plant = "192.168.70.1" }
+mac = "48:8f:5a:00:50:01"
+dns = true
+ssh = { banner = "SSH-2.0-ROSSSH", weak = true }
+https = { port = 443, title = "RouterOS router configuration page", server = "", cn = "gw-lab.lab.test", days = 400 }
+http = { port = 80, title = "RouterOS router configuration page", server = "" }
+comment = "Router, firewall and DNS server"
+
+[[device]]
+name = "nas-01"
+segment = "office"
+ip = "192.168.50.10"
+mac = "00:11:32:4c:41:42"
+http = { port = 5000, title = "nas-01 - Synology DiskStation", server = "nginx" }
+https = { port = 5001, title = "nas-01 - Synology DiskStation", server = "nginx", cn = "synology", days = -30 }
+ftp = "220 nas-01 FTP server ready."
+open = [139, 445, 548]
+netbios = { name = "NAS-01", workgroup = "LAB" }
+mdns = [
+  { type = "_smb._tcp", port = 445 },
+  { type = "_afpovertcp._tcp", port = 548 },
+  { type = "_http._tcp", port = 5000, txt = { vendor = "Synology", model = "DS920+", serial = "LAB0000000001" } },
+  { type = "_device-info._tcp", port = 0, txt = { model = "Xserve" } },
+]
+upnp = { manufacturer = "Synology", model = "DS920+", number = "DS920+", type = "urn:schemas-upnp-org:device:Basic:1", friendly = "nas-01 (DS920+)", serial = "LAB0000000001", server = "Synology/DSM/192.168.50.10" }
+comment = "Storage with an expired certificate and FTP"
+
+[[device]]
+name = "printer-2f"
+segment = "office"
+ip = "192.168.50.20"
+mac = "3c:d9:2b:4c:41:42"
+http = { port = 80, title = "HP LaserJet Pro M404dn", server = "HP HTTP Server; HP LaserJet Pro M404dn" }
+open = [515, 631, 9100]
+mdns = [
+  { type = "_ipp._tcp", port = 631, txt = { ty = "HP LaserJet Pro M404dn", usb_MFG = "HP", usb_MDL = "LaserJet Pro M404dn", rp = "ipp/print" } },
+  { type = "_printer._tcp", port = 515, txt = { ty = "HP LaserJet Pro M404dn" } },
+]
+
+[[device]]
+name = "cam-entrance"
+segment = "office"
+ip = "192.168.50.30"
+mac = "44:19:b6:4c:41:42"
+http = { port = 80, title = "", server = "App-webs/", realm = "IP Camera(LAB01)" }
+open = [554, 8000]
+
+[[device]]
+name = "pc-reception"
+segment = "office"
+ip = "192.168.50.41"
+mac = "18:66:da:4c:41:42"
+open = [135, 139, 445]
+rdp = true
+netbios = { name = "PC-RECEPTION", workgroup = "LAB" }
+
+[[device]]
+name = "pi-meteo"
+segment = "office"
+ip = "192.168.50.52"
+mac = "dc:a6:32:4c:41:42"
+ssh = { banner = "SSH-2.0-OpenSSH_9.2p1 Debian-2+deb12u3" }
+open = [1883]
+mdns = [
+  { type = "_ssh._tcp", port = 22 },
+  { type = "_mqtt._tcp", port = 1883 },
+]
+
+[[device]]
+name = "silent"
+segment = "office"
+ip = "192.168.50.66"
+mac = "7c:2f:80:4c:41:42"
+silent = true
+comment = "Answers address resolution and nothing else"
+
+[[device]]
+name = "twin-a"
+segment = "office"
+ip = "192.168.50.77"
+mac = "00:1b:21:4c:41:0a"
+comment = "Two machines configured with the same address"
+
+[[device]]
+name = "twin-b"
+segment = "office"
+ip = "192.168.50.77"
+mac = "00:1b:21:4c:41:0b"
+
+[[device]]
+name = "web-01"
+segment = "servers"
+ip = "192.168.60.10"
+mac = "00:50:56:4c:60:10"
+ssh = { banner = "SSH-2.0-OpenSSH_9.6p1 Ubuntu-3ubuntu13.5", real = true }
+http = { port = 80, title = "Lab intranet", server = "nginx/1.24.0 (Ubuntu)" }
+https = { port = 443, title = "Lab intranet", server = "nginx/1.24.0 (Ubuntu)", cn = "web-01.lab.test", days = 12, names = ["web-01.lab.test", "intranet.lab.test"] }
+comment = "Web server whose certificate expires soon"
+
+[[device]]
+name = "db-01"
+segment = "servers"
+ip = "192.168.60.20"
+mac = "00:50:56:4c:60:20"
+ssh = { banner = "SSH-2.0-OpenSSH_9.6p1 Ubuntu-3ubuntu13.5" }
+mysql = "8.0.39-0ubuntu0.24.04.2"
+redis = "7.0.15"
+
+[[device]]
+name = "sw-core"
+segment = "servers"
+ip = "192.168.60.2"
+mac = "00:1c:58:4c:60:02"
+telnet = "sw-core\r\n\r\nUser Access Verification\r\n\r\nPassword: "
+ssh = { banner = "SSH-1.99-Cisco-1.25", weak = true }
+http = { port = 80, title = "", server = "cisco-IOS", realm = "level_15_access" }
+snmp = { descr = "Cisco IOS Software, C2960 Software (C2960-LANBASEK9-M), Version 15.0(2)SE11", object = "1.3.6.1.4.1.9.1.716" }
+comment = "Managed switch with obsolete administration protocols"
+
+[[device]]
+name = "plc-01"
+segment = "plant"
+ip = "192.168.70.5"
+mac = "00:1b:1b:4c:70:05"
+open = [102, 502]
+comment = "Controller that the firewall protects from the office"

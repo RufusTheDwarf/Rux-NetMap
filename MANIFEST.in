@@ -1,0 +1,12 @@
+# The source archive holds everything that is needed to test the software, to build its packages and to read about it.
+include *.md Build-RUX.cmd
+graft .github
+graft assets
+graft build
+graft docs
+graft lab
+graft licenses
+graft packaging
+graft scripts
+graft tests
+global-exclude __pycache__/* *.py[cod]

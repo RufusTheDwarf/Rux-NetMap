@@ -1,0 +1,395 @@
+# Demonstration network. Every device, name, serial number and result of this file is invented.
+# The names use the domain "example", reserved for documentation (RFC 2606). The prefixes of the
+# hardware addresses are registered ones, so that the identification of the makers can be shown.
+
+vantage = "10.42.10.50/24"
+scans = [24, 17, 10, 5, 2, 0]          # days before the opening of the demonstration
+
+[[segment]]
+network = "10.42.10.0/24"
+label = "Offices"
+vlan = 10
+
+[[segment]]
+network = "10.42.20.0/24"
+label = "Servers"
+vlan = 20
+
+[[segment]]
+network = "10.42.30.0/24"
+label = "Workshop"
+vlan = 30
+
+[[segment]]
+network = "10.42.40.0/24"
+label = "Wireless"
+vlan = 40
+
+[policy]
+name = "Databases only from the server network"
+kind = "access"
+services = "service:postgresql"
+networks = ["10.42.20.0/24"]
+severity = "high"
+
+# Network equipment
+
+[[device]]
+name = "fw-01"
+ips = ["10.42.10.1", "10.42.20.1", "10.42.30.1", "10.42.40.1"]
+mac = "00:08:A2:10:00:01"
+os = ["pfSense 2.7.2", "snmp", "sysDescr"]
+facts = { role = "gateway", "snmp.capability" = "router" }
+services = ["22 ssh OpenSSH 9.4", "53 domain Unbound", "443 https nginx"]
+tls = { port = 443, days = 212, issuer = "Atelier internal authority" }
+manual = { location = "Technical room", criticality = "critical" }
+tags = ["network"]
+
+[[device]]
+name = "sw-core"
+ips = ["10.42.20.2"]
+mac = "70:DB:98:20:00:02"
+os = ["Cisco IOS XE 17.9.4", "snmp", "sysDescr"]
+model = "C9300-24T"
+serial = "DEMO-C9300-01"
+facts = { "lldp.capability" = "bridge" }
+services = ["22 ssh"]
+link = ["fw-01", "igb1", "Gi1/0/1", "lldp"]
+manual = { location = "Technical room", criticality = "critical" }
+tags = ["network"]
+
+[[device]]
+name = "sw-office"
+ips = ["10.42.20.3"]
+mac = "70:DB:98:20:00:03"
+os = ["Cisco IOS 15.2(7)E8", "snmp", "sysDescr"]
+model = "C2960X-48TS"
+serial = "DEMO-C2960-02"
+facts = { "lldp.capability" = "bridge" }
+services = ["22 ssh"]
+link = ["sw-core", "Gi1/0/24", "Gi1/0/49", "lldp"]
+manual = { location = "First floor" }
+tags = ["network"]
+
+[[device]]
+name = "sw-workshop"
+ips = ["10.42.20.4"]
+mac = "00:1C:58:20:00:04"
+os = ["Cisco IOS 12.2(55)SE12", "snmp", "sysDescr"]
+model = "WS-C2960-24TT"
+serial = "DEMO-C2960-01"
+facts = { "lldp.capability" = "bridge" }
+services = ["23 telnet", "80 http cisco-IOS"]
+link = ["sw-core", "Gi1/0/23", "Gi0/1", "lldp"]
+manual = { location = "Workshop", notes = "Replacement planned." }
+tags = ["network", "to-replace"]
+
+[[device]]
+name = "ap-hall"
+ips = ["10.42.20.11"]
+mac = "78:8A:20:20:00:11"
+model = "U6-Pro"
+facts = { "lldp.capability" = ["bridge", "wlan"] }
+services = ["22 ssh Dropbear 2022.83"]
+link = ["sw-office", "Gi1/0/41", "eth0", "lldp"]
+manual = { location = "Entrance hall" }
+
+[[device]]
+name = "ap-meeting"
+ips = ["10.42.20.12"]
+mac = "78:8A:20:20:00:12"
+model = "U6-Pro"
+facts = { "lldp.capability" = ["bridge", "wlan"] }
+services = ["22 ssh Dropbear 2022.83"]
+link = ["sw-office", "Gi1/0/42", "eth0", "lldp"]
+manual = { location = "Meeting room" }
+
+[[device]]
+name = "ap-workshop"
+ips = ["10.42.20.13"]
+mac = "F0:9F:C2:20:00:13"
+model = "UAP-AC-M"
+facts = { "lldp.capability" = ["bridge", "wlan"] }
+services = ["22 ssh Dropbear 2019.78"]
+link = ["sw-workshop", "Fa0/20", "eth0", "lldp"]
+manual = { location = "Workshop" }
+
+# Servers
+
+[[device]]
+name = "hv-01"
+ips = ["10.42.20.21"]
+mac = "3C:EC:EF:20:00:21"
+os = ["Proxmox VE 9.1", "http", "title"]
+facts = { "http.title" = "hv-01 - Proxmox Virtual Environment" }
+services = ["22 ssh OpenSSH 10.0p2", "8006 https"]
+tls = { port = 8006, days = 640, issuer = "Proxmox Virtual Environment" }
+link = ["sw-core", "Gi1/0/3", "eno1", "lldp"]
+manual = { location = "Technical room", criticality = "high" }
+
+[[device]]
+name = "hv-02"
+ips = ["10.42.20.22"]
+mac = "3C:EC:EF:20:00:22"
+os = ["Proxmox VE 9.1", "http", "title"]
+facts = { "http.title" = "hv-02 - Proxmox Virtual Environment" }
+services = ["22 ssh OpenSSH 10.0p2", "8006 https"]
+tls = { port = 8006, days = 640, issuer = "Proxmox Virtual Environment" }
+link = ["sw-core", "Gi1/0/4", "eno1", "lldp"]
+manual = { location = "Technical room", criticality = "high" }
+
+[[device]]
+name = "files-01"
+ips = ["10.42.20.30"]
+mac = "00:11:32:20:00:30"
+os = ["Synology DSM 7.2.1", "snmp", "sysDescr"]
+model = "RS1221+"
+serial = "DEMO-RS1221-01"
+services = ["445 microsoft-ds Samba 4.15.13", "548 afp", "5001 https nginx"]
+tls = { port = 5001, days = 48, issuer = "Atelier internal authority" }
+link = ["sw-core", "Gi1/0/10", "LAN 1", "lldp"]
+manual = { location = "Technical room", owner = "Administration", criticality = "high" }
+tags = ["backup-daily"]
+
+[[device]]
+name = "backup-01"
+ips = ["10.42.20.31"]
+mac = "24:5E:BE:20:00:31"
+os = ["QNAP QTS 4.3.6", "http", "title"]
+model = "TS-453A"
+facts = { "smb.dialects" = ["SMB 1.0", "SMB 2.1"] }
+services = ["445 microsoft-ds", "8080 http", "443 https"]
+tls = { port = 443, days = -37, issuer = "QNAP" }
+link = ["sw-core", "Gi1/0/11", "", "fdb"]
+manual = { location = "Technical room" }
+
+[[device]]
+name = "web-01"
+ips = ["10.42.20.41"]
+mac = "BC:24:11:20:00:41"
+os = ["Ubuntu 24.04", "banner", "ssh"]
+services = ["22 ssh OpenSSH 9.6p1", "80 http nginx 1.22.1", "443 https nginx 1.22.1"]
+later = { 1 = ["80 http nginx 1.24.0", "443 https nginx 1.24.0"] }
+tls = { port = 443, days = 11, issuer = "Atelier internal authority" }
+manual = { owner = "Communication" }
+tags = ["virtual"]
+
+[[device]]
+name = "db-01"
+ips = ["10.42.20.42"]
+mac = "BC:24:11:20:00:42"
+os = ["Debian 12", "banner", "ssh"]
+services = ["22 ssh OpenSSH 9.2p1"]
+later = { 3 = ["5432 postgresql PostgreSQL 15.6"] }
+manual = { owner = "Administration", criticality = "high" }
+tags = ["virtual"]
+
+[[device]]
+name = "dc-01"
+ips = ["10.42.20.44"]
+mac = "BC:24:11:20:00:44"
+os = ["Windows Server 2022", "nmap", "smb-os-discovery"]
+facts = { role = "dns-server", workgroup = "ATELIER" }
+services = ["53 domain", "88 kerberos-sec", "389 ldap", "445 microsoft-ds", "3389 ms-wbt-server"]
+manual = { criticality = "critical" }
+tags = ["virtual"]
+
+[[device]]
+name = "docker-01"
+ips = ["10.42.20.46"]
+mac = "BC:24:11:20:00:46"
+os = ["Debian 12", "banner", "ssh"]
+services = ["22 ssh OpenSSH 9.2p1", "3000 http Grafana", "9090 http Prometheus"]
+tags = ["virtual"]
+
+# Offices
+
+[[device]]
+name = "admin-01"
+ips = ["10.42.10.50"]
+mac = "18:66:DA:10:00:50"
+os = ["Windows 11 25H2", "local system", "configuration"]
+facts = { role = "this-computer" }
+link = ["sw-office", "Gi1/0/1", "", "fdb"]
+
+[[device]]
+name = "pc-accounting-01"
+ips = ["10.42.10.61"]
+mac = "18:66:DA:10:00:61"
+os = ["Windows 11 25H2", "nmap", "smb-os-discovery"]
+services = ["135 msrpc", "445 microsoft-ds"]
+link = ["sw-office", "Gi1/0/5", "", "fdb"]
+manual = { owner = "Accounting" }
+
+[[device]]
+name = "pc-accounting-02"
+ips = ["10.42.10.62"]
+mac = "D8:9E:F3:10:00:62"
+os = ["Windows 10 22H2", "nmap", "smb-os-discovery"]
+services = ["135 msrpc", "445 microsoft-ds"]
+link = ["sw-office", "Gi1/0/6", "", "fdb"]
+manual = { owner = "Accounting" }
+
+[[device]]
+name = "pc-sales-01"
+ips = ["10.42.10.63"]
+mac = "18:66:DA:10:00:63"
+os = ["Windows 11 25H2", "nmap", "smb-os-discovery"]
+services = ["135 msrpc", "445 microsoft-ds"]
+link = ["sw-office", "Gi1/0/8", "", "fdb"]
+moves = { 3 = "10.42.10.87" }
+
+[[device]]
+name = "pc-sales-02"
+ips = ["10.42.10.64"]
+mac = "D8:9E:F3:10:00:64"
+os = ["Windows 11 25H2", "nmap", "smb-os-discovery"]
+services = ["135 msrpc", "445 microsoft-ds", "3389 ms-wbt-server"]
+link = ["sw-office", "Gi1/0/9", "", "fdb"]
+
+[[device]]
+name = "laptop-07"
+ips = ["10.42.10.71"]
+mac = "18:66:DA:10:00:71"
+os = ["Windows 11 25H2", "nmap", "smb-os-discovery"]
+facts = { model = "Latitude 5440" }
+absent = [1, 5]
+
+[[device]]
+name = "laptop-12"
+ips = ["10.42.10.72"]
+mac = "F0:18:98:10:00:72"
+os = ["macOS 26", "mdns", "txt record"]
+facts = { model = "MacBookPro18,3" }
+absent = [2, 3]
+
+[[device]]
+name = "printer-1f"
+ips = ["10.42.10.80"]
+mac = "3C:D9:2B:10:00:80"
+model = "LaserJet M507"
+facts = { "mdns.service" = ["_ipp._tcp", "_pdl-datastream._tcp"] }
+services = ["80 http", "443 https", "631 ipp", "9100 jetdirect"]
+tls = { port = 443, days = 900, issuer = "HP" }
+link = ["sw-office", "Gi1/0/20", "", "fdb"]
+manual = { location = "First floor" }
+
+[[device]]
+name = "printer-2f"
+ips = ["10.42.10.81"]
+mac = "00:80:77:10:00:81"
+model = "HL-L6400DW"
+facts = { "mdns.service" = ["_ipp._tcp", "_pdl-datastream._tcp"] }
+services = ["80 http", "631 ipp", "9100 jetdirect"]
+link = ["sw-office", "Gi1/0/21", "", "fdb"]
+manual = { location = "Second floor" }
+
+[[device]]
+name = "phone-reception"
+ips = ["10.42.10.90"]
+mac = "80:5E:C0:10:00:90"
+model = "SIP-T54W"
+services = ["80 http", "443 https"]
+link = ["sw-office", "Gi1/0/30", "", "fdb"]
+
+[[device]]
+name = "tv-meeting"
+ips = ["10.42.10.95"]
+mac = "A8:23:FE:10:00:95"
+facts = { "mdns.service" = "_lgsmarttv._tcp", model = "webOS TV 55" }
+link = ["sw-office", "Gi1/0/31", "", "fdb"]
+
+# Workshop
+
+[[device]]
+name = "plc-line-1"
+ips = ["10.42.30.11"]
+mac = "00:1B:1B:30:00:11"
+model = "S7-1200"
+services = ["102 iso-tsap", "80 http"]
+link = ["sw-workshop", "Fa0/1", "", "fdb"]
+manual = { location = "Line 1", criticality = "critical" }
+tags = ["production"]
+
+[[device]]
+name = "plc-line-2"
+ips = ["10.42.30.12"]
+mac = "00:80:F4:30:00:12"
+model = "Modicon M241"
+facts = { vendor = "Schneider Electric" }
+services = ["502 modbus", "80 http"]
+link = ["sw-workshop", "Fa0/2", "", "fdb"]
+manual = { location = "Line 2", criticality = "critical" }
+tags = ["production"]
+
+[[device]]
+name = "hmi-line-1"
+ips = ["10.42.30.21"]
+mac = "18:66:DA:30:00:21"
+os = ["Windows 10 Enterprise LTSC 2016", "nmap", "smb-os-discovery"]
+services = ["135 msrpc", "445 microsoft-ds", "5900 vnc"]
+link = ["sw-workshop", "Fa0/3", "", "fdb"]
+manual = { location = "Line 1" }
+tags = ["production"]
+
+[[device]]
+name = "cam-dock"
+ips = ["10.42.30.31"]
+mac = "44:19:B6:30:00:31"
+services = ["80 http", "554 rtsp"]
+link = ["sw-workshop", "Fa0/10", "", "fdb"]
+manual = { location = "Loading dock" }
+
+[[device]]
+name = "cam-hall"
+ips = ["10.42.30.32"]
+mac = "AC:CC:8E:30:00:32"
+model = "M3045-V"
+services = ["80 http", "443 https", "554 rtsp"]
+link = ["sw-workshop", "Fa0/11", "", "fdb"]
+absent = [2, 3, 4, 5]
+manual = { location = "Workshop entrance" }
+
+[[device]]
+name = "sensor-cold-room"
+ips = ["10.42.30.41"]
+mac = "24:0A:C4:30:00:41"
+services = ["80 http"]
+link = ["sw-workshop", "Fa0/12", "", "fdb"]
+
+[[device]]
+name = ""
+ips = ["10.42.30.77"]
+mac = "00:E0:4C:30:00:77"
+services = ["23 telnet", "80 http"]
+since = 2
+link = ["sw-workshop", "Fa0/14", "", "fdb"]
+
+# Wireless
+
+[[device]]
+name = ""
+ips = ["10.42.40.101"]
+mac = "DA:3E:11:40:01:01"
+absent = [1, 4]
+
+[[device]]
+name = ""
+ips = ["10.42.40.102"]
+mac = "F6:90:7A:40:01:02"
+since = 1
+
+[[device]]
+name = "tablet-stock"
+ips = ["10.42.40.110"]
+mac = "F0:18:98:40:01:10"
+facts = { model = "iPad13,18" }
+manual = { owner = "Stock" }
+
+[[device]]
+name = "scanner-stock"
+ips = ["10.42.40.111"]
+mac = "00:07:4D:40:01:11"
+model = "TC52"
+facts = { vendor = "Zebra" }
+manual = { owner = "Stock" }

@@ -1,0 +1,169 @@
+# Texts of the site. Both languages have the same keys: build.py refuses a missing one.
+
+[en]
+language = "English"
+other = "Français"
+title = "Rux-NetMap, a network map that says how it knows"
+description = "Discover, identify, map, audit and troubleshoot the networks you are responsible for. On your computer, without account, cloud or telemetry."
+skip = "Skip to the content"
+lead = "A map of your network that says how it knows."
+intro = "Discover, identify, map, audit and troubleshoot the networks you are responsible for. On your computer, without account, cloud or telemetry."
+sources = "Sources on GitHub"
+guide = "User guide"
+status = "Version {version} is in preparation. The published release is 1.1.0, an older and smaller program for Windows."
+drawing = "Drawing of a demonstration network of 37 invented devices, made by the program"
+invite_title = "Point at a line or at a device"
+invite = "Each one answers the question \"how do you know?\". This drawing comes from the program. The network is invented."
+scroll = "On a small screen, the drawing slides sideways."
+to = "{a} to {b}"
+port = "port {port}"
+no_cable = "No cable is known for this device. The program lists it instead of attaching it to a switch."
+root = "Every known cable leads to this switch."
+
+lines_title = "Three kinds of lines"
+lines_intro = "Many maps connect every device to one switch because it looks complete. Here a line is drawn only when something proves it, suggests it, or when you declare it."
+confirmed = "Confirmed"
+confirmed_text = "Both ends announced the cable, or the measurement leaves no doubt."
+inferred = "Inferred"
+inferred_text = "Deduced from the tables of a switch. Something invisible can stand in the middle."
+declared = "Declared by you"
+declared_text = "You know this cable. The program keeps your word and never mixes it with its own observations."
+unplaced = "Eleven devices of the drawing have no known cable. They stay in the frame at the bottom, in full view."
+
+does_title = "What it does"
+does = [
+  ["Discover", "ARP, IPv6 neighbours, ICMP, DNS, mDNS, SSDP, NetBIOS, SNMPv3 and traceroute. Nmap when you installed it."],
+  ["Identify", "Vendor, model, system and type, with a source, a date and a confidence. A contradiction is shown as a contradiction."],
+  ["Keep", "One sheet per device that survives a new address, with your notes, your corrections and its complete history."],
+  ["Verify", "Cleartext protocols, certificates, old versions, end of support, exposed services, and your own policies."],
+  ["Compare", "Two dates, two files, or your versions with the published vulnerabilities, without sending anything."],
+  ["Troubleshoot", "Eleven symptoms, each one with the checks of a technician. What was measured is separated from what is supposed."],
+  ["Read traffic", "Conversations, delays, lost packets, DNS and DHCP from a capture. Headers only, never the content."],
+  ["Report", "HTML, PDF, Markdown, JSON and CSV, complete or with pseudonyms."],
+]
+
+before_title = "Before a packet leaves"
+before_intro = "The order never changes, in the window and in the terminal."
+before = [
+  ["Perimeter", "You declare the networks that you are allowed to contact. Everything else is refused."],
+  ["Plan", "Exact addresses, methods, traffic and risks are displayed, with the command given to Nmap."],
+  ["Agreement", "Yours, for this plan, once. Methods that can disturb fragile equipment need a second one."],
+  ["Guard", "Each destination is checked again just before each request. A change of interface or of route stops the scan."],
+]
+never = "No exploitation, no password guessing, no default community string, no evasion. A new network is reported, never scanned by itself."
+
+screens_title = "On the screen"
+screens = [
+  ["dashboard", "Dashboard. Every number leads to the devices behind it."],
+  ["topology", "Cables. Ports, certainties, and the panel of the selected switch."],
+]
+screens_note = "Pictures of the real interface, in the theme of your system. The network is a demonstration delivered with the program."
+
+limits_title = "What it cannot tell"
+limits = [
+  "A silent device can be off, filtered or protected. Silence proves nothing, and the program says so.",
+  "Without a managed switch, no cable can be known.",
+  "A version does not prove a vulnerability. Distributions correct their packages without changing the number.",
+  "Version 2 was developed and tested on Linux. Its Windows part is covered by tests, and still has to be tried on real computers.",
+]
+limits_link = "All the limits"
+
+get_title = "Get it"
+get_intro = "Until version 2 is published, install it from the sources. Python 3.11 or later is needed."
+get_demo = "Then choose \"Look at a demonstration\": no network is needed to discover the program."
+get_old = "Release 1.1.0 for Windows"
+get_optional = "Nmap, Npcap, Wireshark and iPerf3 are optional. They are never delivered nor downloaded by the program."
+
+docs_title = "Read more"
+docs = [
+  ["docs/USER_GUIDE.md", "User guide"], ["docs/CLI.md", "Command line"], ["docs/TROUBLESHOOTING.md", "Troubleshooting"],
+  ["docs/INSTALLATION.md", "Installation"], ["docs/SECURITY_MODEL.md", "Security model"], ["docs/LIMITATIONS.md", "Limitations"],
+  ["docs/SOURCES.md", "Technical sources"], ["docs/TEST_LAB.md", "Test lab"], ["CHANGELOG.md", "Changelog"],
+  ["SECURITY.md", "Report a vulnerability"],
+]
+
+block = [["Project", "Rux-NetMap"], ["Version", "{version}"], ["Author", "Onlyrutsuu"], ["Licence", "MIT"], ["Systems", "Linux x86_64. Windows 11 x64 to be verified"], ["Languages", "English, French"]]
+
+[fr]
+language = "Français"
+other = "English"
+title = "Rux-NetMap, la carte réseau qui dit comment elle sait"
+description = "Découvrir, identifier, cartographier, auditer et dépanner les réseaux dont vous avez la responsabilité. Sur votre ordinateur, sans compte, sans cloud et sans télémétrie."
+skip = "Aller au contenu"
+lead = "Une carte de votre réseau qui dit comment elle sait."
+intro = "Découvrir, identifier, cartographier, auditer et dépanner les réseaux dont vous avez la responsabilité. Sur votre ordinateur, sans compte, sans cloud et sans télémétrie."
+sources = "Sources sur GitHub"
+guide = "Guide d'utilisation"
+status = "La version {version} est en préparation. La version publiée est la 1.1.0, un programme pour Windows plus ancien et plus petit."
+drawing = "Dessin d'un réseau de démonstration de 37 équipements inventés, réalisé par le programme"
+invite_title = "Pointez une ligne ou un équipement"
+invite = "Chacun répond à la question « comment le savez-vous ? ». Ce dessin vient du programme. Le réseau est inventé."
+scroll = "Sur un petit écran, le dessin se fait glisser sur le côté."
+to = "{a} vers {b}"
+port = "port {port}"
+no_cable = "Aucun câble n'est connu pour cet équipement. Le programme le liste au lieu de le rattacher à un commutateur."
+root = "Tous les câbles connus mènent à ce commutateur."
+
+lines_title = "Trois sortes de lignes"
+lines_intro = "Beaucoup de cartes relient chaque équipement à un commutateur, parce que cela paraît complet. Ici, une ligne n'est tracée que si quelque chose la prouve, la suggère, ou si vous la déclarez."
+confirmed = "Confirmée"
+confirmed_text = "Les deux extrémités ont annoncé le câble, ou la mesure ne laisse aucun doute."
+inferred = "Déduite"
+inferred_text = "Déduite des tables d'un commutateur. Un appareil invisible peut se trouver au milieu."
+declared = "Déclarée par vous"
+declared_text = "Vous connaissez ce câble. Le programme garde votre parole, sans jamais la mélanger à ses propres observations."
+unplaced = "Onze équipements du dessin n'ont aucun câble connu. Ils restent dans le cadre du bas, bien visibles."
+
+does_title = "Ce qu'il fait"
+does = [
+  ["Découvrir", "ARP, voisins IPv6, ICMP, DNS, mDNS, SSDP, NetBIOS, SNMPv3 et traceroute. Nmap, si vous l'avez installé."],
+  ["Identifier", "Fabricant, modèle, système et type, avec une source, une date et une confiance. Une contradiction reste affichée comme telle."],
+  ["Conserver", "Une fiche par équipement qui survit à un changement d'adresse, avec vos notes, vos corrections et tout son historique."],
+  ["Vérifier", "Protocoles en clair, certificats, anciennes versions, fins de support, services exposés, et vos propres règles."],
+  ["Comparer", "Deux dates, deux fichiers, ou vos versions avec les vulnérabilités publiées, sans rien envoyer."],
+  ["Dépanner", "Onze symptômes, chacun avec les contrôles d'un technicien. Ce qui est mesuré reste séparé de ce qui est supposé."],
+  ["Lire le trafic", "Conversations, délais, paquets perdus, DNS et DHCP d'une capture. Les en-têtes seulement, jamais le contenu."],
+  ["Rapporter", "HTML, PDF, Markdown, JSON et CSV, complets ou avec des pseudonymes."],
+]
+
+before_title = "Avant qu'un paquet ne parte"
+before_intro = "L'ordre ne change jamais, dans la fenêtre comme dans le terminal."
+before = [
+  ["Périmètre", "Vous déclarez les réseaux que vous avez le droit de contacter. Tout le reste est refusé."],
+  ["Plan", "Les adresses exactes, les méthodes, le trafic et les risques sont affichés, avec la commande donnée à Nmap."],
+  ["Accord", "Le vôtre, pour ce plan, une seule fois. Les méthodes qui peuvent perturber un appareil fragile en demandent un second."],
+  ["Garde", "Chaque destination est contrôlée une dernière fois avant chaque requête. Un changement d'interface ou de route arrête le scan."],
+]
+never = "Aucune exploitation, aucun essai de mot de passe, aucune communauté par défaut, aucun contournement. Un nouveau réseau est signalé, jamais scanné de lui-même."
+
+screens_title = "À l'écran"
+screens = [
+  ["dashboard", "Tableau de bord. Chaque nombre mène aux équipements qu'il compte."],
+  ["topology", "Câbles. Les ports, les certitudes, et la fiche du commutateur sélectionné."],
+]
+screens_note = "Images de la véritable interface, dans le thème de votre système. Le réseau est une démonstration livrée avec le programme."
+
+limits_title = "Ce qu'il ne peut pas dire"
+limits = [
+  "Un équipement silencieux peut être éteint, filtré ou protégé. Le silence ne prouve rien, et le programme le dit.",
+  "Sans commutateur administrable, aucun câble ne peut être connu.",
+  "Une version ne prouve pas une vulnérabilité. Les distributions corrigent leurs paquets sans changer le numéro.",
+  "La version 2 a été développée et testée sous Linux. Sa partie Windows est couverte par des tests, et doit encore être essayée sur de vrais ordinateurs.",
+]
+limits_link = "Toutes les limites"
+
+get_title = "L'obtenir"
+get_intro = "Tant que la version 2 n'est pas publiée, elle s'installe depuis les sources. Python 3.11 ou plus récent est nécessaire."
+get_demo = "Choisissez ensuite « Voir une démonstration » : aucun réseau n'est nécessaire pour découvrir le programme."
+get_old = "Version 1.1.0 pour Windows"
+get_optional = "Nmap, Npcap, Wireshark et iPerf3 sont facultatifs. Le programme ne les livre pas et ne les télécharge jamais."
+
+docs_title = "En savoir plus"
+docs = [
+  ["docs/USER_GUIDE.md", "Guide d'utilisation"], ["docs/CLI.md", "Ligne de commande"], ["docs/TROUBLESHOOTING.md", "Dépannage"],
+  ["docs/INSTALLATION.md", "Installation"], ["docs/SECURITY_MODEL.md", "Modèle de sécurité"], ["docs/LIMITATIONS.md", "Limites"],
+  ["docs/SOURCES.md", "Sources techniques"], ["docs/TEST_LAB.md", "Laboratoire"], ["CHANGELOG.md", "Journal des versions"],
+  ["SECURITY.md", "Signaler une vulnérabilité"],
+]
+
+block = [["Projet", "Rux-NetMap"], ["Version", "{version}"], ["Auteur", "Onlyrutsuu"], ["Licence", "MIT"], ["Systèmes", "Linux x86_64. Windows 11 x64 à vérifier"], ["Langues", "français, anglais"]]

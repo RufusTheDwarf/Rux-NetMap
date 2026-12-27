@@ -1,0 +1,310 @@
+{
+ "count": 7,
+ "next": "https://netbox.example.net/api/dcim/devices/?limit=3&offset=3",
+ "previous": null,
+ "results": [
+  {
+   "id": 1,
+   "url": "https://netbox.example.net/api/dcim/devices/1/",
+   "display_url": "https://netbox.example.net/dcim/devices/1/",
+   "display": "srv-files",
+   "name": "srv-files",
+   "device_type": {
+    "id": 1,
+    "url": "https://netbox.example.net/api/dcim/device-types/1/",
+    "display": "PowerEdge R650",
+    "name": "PowerEdge R650",
+    "slug": "poweredge-r650",
+    "description": "",
+    "model": "PowerEdge R650",
+    "manufacturer": {
+     "id": 1,
+     "url": "https://netbox.example.net/api/dcim/manufacturers/1/",
+     "display": "Dell",
+     "name": "Dell",
+     "slug": "dell",
+     "description": ""
+    }
+   },
+   "role": {
+    "id": 1,
+    "url": "https://netbox.example.net/api/dcim/device-roles/1/",
+    "display": "Server",
+    "name": "Server",
+    "slug": "server",
+    "description": ""
+   },
+   "tenant": null,
+   "platform": {
+    "id": 3,
+    "url": "https://netbox.example.net/api/dcim/platforms/3/",
+    "display": "Windows Server 2022",
+    "name": "Windows Server 2022",
+    "slug": "windows-server-2022",
+    "description": ""
+   },
+   "serial": "7XK00Z3",
+   "asset_tag": "INV-0042",
+   "site": {
+    "id": 1,
+    "url": "https://netbox.example.net/api/dcim/sites/1/",
+    "display": "Lausanne",
+    "name": "Lausanne",
+    "slug": "lausanne",
+    "description": ""
+   },
+   "location": {
+    "id": 2,
+    "url": "https://netbox.example.net/api/dcim/locations/2/",
+    "display": "Server room",
+    "name": "Server room",
+    "slug": "server-room",
+    "description": ""
+   },
+   "rack": {
+    "id": 4,
+    "url": "https://netbox.example.net/api/dcim/racks/4/",
+    "display": "R2",
+    "name": "R2",
+    "slug": "r2",
+    "description": ""
+   },
+   "position": 12.0,
+   "face": null,
+   "latitude": null,
+   "longitude": null,
+   "parent_device": null,
+   "status": {
+    "value": "active",
+    "label": "Active"
+   },
+   "airflow": null,
+   "primary_ip": {
+    "id": 101,
+    "url": "https://netbox.example.net/api/ipam/ip-addresses/101/",
+    "display": "192.168.42.40/24",
+    "family": {
+     "value": 4,
+     "label": "IPv4"
+    },
+    "address": "192.168.42.40/24",
+    "description": "",
+    "dns_name": ""
+   },
+   "primary_ip4": {
+    "id": 101,
+    "url": "https://netbox.example.net/api/ipam/ip-addresses/101/",
+    "display": "192.168.42.40/24",
+    "family": {
+     "value": 4,
+     "label": "IPv4"
+    },
+    "address": "192.168.42.40/24",
+    "description": "",
+    "dns_name": ""
+   },
+   "primary_ip6": null,
+   "oob_ip": {
+    "id": 301,
+    "url": "https://netbox.example.net/api/ipam/ip-addresses/301/",
+    "display": "192.168.42.41/24",
+    "family": {
+     "value": 4,
+     "label": "IPv4"
+    },
+    "address": "192.168.42.41/24",
+    "description": "",
+    "dns_name": ""
+   },
+   "cluster": null,
+   "virtual_chassis": null,
+   "description": "File server",
+   "owner": {
+    "id": 5,
+    "url": "https://netbox.example.net/api/users/owners/5/",
+    "display": "Infrastructure",
+    "name": "Infrastructure",
+    "slug": "infrastructure",
+    "description": ""
+   },
+   "comments": "Replaced in 2025.",
+   "local_context_data": null,
+   "tags": [
+    {
+     "id": 9,
+     "url": "https://netbox.example.net/api/extras/tags/9/",
+     "display": "Backup",
+     "name": "Backup",
+     "slug": "backup",
+     "description": "",
+     "color": "ff0000"
+    }
+   ],
+   "custom_fields": {},
+   "created": "2026-02-01T08:00:00Z",
+   "last_updated": "2026-11-20T16:30:00Z"
+  },
+  {
+   "id": 2,
+   "url": "https://netbox.example.net/api/dcim/devices/2/",
+   "display_url": "https://netbox.example.net/dcim/devices/2/",
+   "display": "patch-panel-1",
+   "name": "patch-panel-1",
+   "device_type": {
+    "id": 2,
+    "url": "https://netbox.example.net/api/dcim/device-types/2/",
+    "display": "24 ports",
+    "name": "24 ports",
+    "slug": "24-ports",
+    "description": "",
+    "model": "24 ports",
+    "manufacturer": {
+     "id": 2,
+     "url": "https://netbox.example.net/api/dcim/manufacturers/2/",
+     "display": "Generic",
+     "name": "Generic",
+     "slug": "generic",
+     "description": ""
+    }
+   },
+   "role": {
+    "id": 2,
+    "url": "https://netbox.example.net/api/dcim/device-roles/2/",
+    "display": "Patch panel",
+    "name": "Patch panel",
+    "slug": "patch-panel",
+    "description": ""
+   },
+   "tenant": null,
+   "platform": null,
+   "serial": "",
+   "asset_tag": null,
+   "site": {
+    "id": 1,
+    "url": "https://netbox.example.net/api/dcim/sites/1/",
+    "display": "Lausanne",
+    "name": "Lausanne",
+    "slug": "lausanne",
+    "description": ""
+   },
+   "location": null,
+   "rack": null,
+   "position": null,
+   "face": null,
+   "latitude": null,
+   "longitude": null,
+   "parent_device": null,
+   "status": {
+    "value": "active",
+    "label": "Active"
+   },
+   "airflow": null,
+   "primary_ip": null,
+   "primary_ip4": null,
+   "primary_ip6": null,
+   "oob_ip": null,
+   "cluster": null,
+   "virtual_chassis": null,
+   "description": "",
+   "owner": null,
+   "comments": "",
+   "local_context_data": null,
+   "tags": [],
+   "custom_fields": {},
+   "created": "2026-02-01T08:00:00Z",
+   "last_updated": "2026-11-20T16:30:00Z"
+  },
+  {
+   "id": 3,
+   "url": "https://netbox.example.net/api/dcim/devices/3/",
+   "display_url": "https://netbox.example.net/dcim/devices/3/",
+   "display": "ap-hall",
+   "name": "ap-hall",
+   "device_type": {
+    "id": 3,
+    "url": "https://netbox.example.net/api/dcim/device-types/3/",
+    "display": "AP-515",
+    "name": "AP-515",
+    "slug": "ap-515",
+    "description": "",
+    "model": "AP-515",
+    "manufacturer": {
+     "id": 3,
+     "url": "https://netbox.example.net/api/dcim/manufacturers/3/",
+     "display": "Aruba",
+     "name": "Aruba",
+     "slug": "aruba",
+     "description": ""
+    }
+   },
+   "role": {
+    "id": 3,
+    "url": "https://netbox.example.net/api/dcim/device-roles/3/",
+    "display": "Wireless access point",
+    "name": "Wireless access point",
+    "slug": "wireless-access-point",
+    "description": ""
+   },
+   "tenant": null,
+   "platform": null,
+   "serial": "",
+   "asset_tag": null,
+   "site": {
+    "id": 1,
+    "url": "https://netbox.example.net/api/dcim/sites/1/",
+    "display": "Lausanne",
+    "name": "Lausanne",
+    "slug": "lausanne",
+    "description": ""
+   },
+   "location": null,
+   "rack": null,
+   "position": null,
+   "face": null,
+   "latitude": null,
+   "longitude": null,
+   "parent_device": null,
+   "status": {
+    "value": "active",
+    "label": "Active"
+   },
+   "airflow": null,
+   "primary_ip": {
+    "id": 103,
+    "url": "https://netbox.example.net/api/ipam/ip-addresses/103/",
+    "display": "192.168.42.45/24",
+    "family": {
+     "value": 4,
+     "label": "IPv4"
+    },
+    "address": "192.168.42.45/24",
+    "description": "",
+    "dns_name": ""
+   },
+   "primary_ip4": {
+    "id": 103,
+    "url": "https://netbox.example.net/api/ipam/ip-addresses/103/",
+    "display": "192.168.42.45/24",
+    "family": {
+     "value": 4,
+     "label": "IPv4"
+    },
+    "address": "192.168.42.45/24",
+    "description": "",
+    "dns_name": ""
+   },
+   "primary_ip6": null,
+   "oob_ip": null,
+   "cluster": null,
+   "virtual_chassis": null,
+   "description": "",
+   "owner": null,
+   "comments": "",
+   "local_context_data": null,
+   "tags": [],
+   "custom_fields": {},
+   "created": "2026-02-01T08:00:00Z",
+   "last_updated": "2026-11-20T16:30:00Z"
+  }
+ ]
+}

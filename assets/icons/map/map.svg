@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Map: a drawing sheet, a device and the line that leads to the title block</title>
+  <path fill="#408598" d="M4 4H30V0H34V4H60V30H64V34H60V60H34V64H30V60H4V34H0V30H4Z"/>
+  <path fill="#f2f7f6" d="M8 8H30V12H34V8H56V30H52V34H56V56H8V34H12V30H8Z"/>
+  <path fill="#408598" d="M14 14H26V18H46V40H42V22H26V26H14Z"/>
+  <path fill="#0f9f86" d="M30 40H56V56H30Z"/>
+  <path fill="#f2f7f6" d="M36 45H50V47H36ZM36 49H45V51H36Z"/>
+</svg>

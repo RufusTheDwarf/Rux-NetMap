@@ -1,26 +1,105 @@
-# RUX · Onlyrutsuu
 [build-system]
-requires = ["setuptools>=70"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "rux-lan-inventory"
-version = "1.1.0"
-description = "Inventaire desktop d'un segment IPv4 privé sous Windows."
-authors = [{name = "Onlyrutsuu"}]
+name = "rux-netmap"
+dynamic = ["version"]
+description = "Local-first network discovery, mapping, diagnostics and defensive audit workstation."
+authors = [{ name = "Onlyrutsuu" }]
+license = "MIT"
+# The other texts of the folder licenses concern the portable packages.
+license-files = [
+  "LICENSE", "THIRD_PARTY_NOTICES.md", "licenses/LGPL-2.1.txt", "licenses/MIT-Rux-Terminal.txt",
+  "licenses/MIT-endoflife.date.txt", "licenses/OFL-1.1-B612.txt",
+]
 readme = "README.md"
 requires-python = ">=3.11,<3.15"
-dependencies = ["PySide6-Essentials==6.10.3"]
+keywords = ["network", "inventory", "nmap", "topology", "audit", "lldp", "snmp", "homelab"]
+classifiers = [
+  "Environment :: Console",
+  "Environment :: X11 Applications :: Qt",
+  "Intended Audience :: Information Technology",
+  "Intended Audience :: System Administrators",
+  "Operating System :: Microsoft :: Windows :: Windows 11",
+  "Operating System :: POSIX :: Linux",
+  "Programming Language :: Python :: 3 :: Only",
+  "Topic :: System :: Networking",
+  "Topic :: System :: Networking :: Monitoring",
+]
+# The engine and the command line use the standard library only.
+dependencies = []
 
 [project.optional-dependencies]
-build = ["PyInstaller==6.22.3"]
+gui = ["PySide6-Essentials>=6.8,<7"]
+snmp = ["pysnmp>=7.1,<8", "cryptography>=43", "keyring>=25"]
+all = ["rux-netmap[gui,snmp]"]
+# Exact versions of the portable packages. build/requirements.txt is made from them.
+build = ["PyInstaller==6.22.3", "PySide6-Essentials==6.12.1"]
+dev = ["pytest>=8", "pytest-timeout>=2.3", "pytest-xdist>=3.6", "ruff>=0.9", "mypy>=1.14", "setuptools>=77"]
+
+[project.scripts]
+ruxnetmap = "ruxnetmap.cli.main:main"
 
 [project.gui-scripts]
-rux = "main:main"
+rux-netmap = "ruxnetmap.ui.app:main"
 
-[tool.setuptools]
-packages = ["core", "agents", "skills", "gui", "data"]
-py-modules = ["main"]
+[project.urls]
+Homepage = "https://github.com/RufusTheDwarf/Rux-NetMap"
+Issues = "https://github.com/RufusTheDwarf/Rux-NetMap/issues"
+
+[tool.setuptools.dynamic]
+version = { attr = "ruxnetmap.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+# The folder "build" belongs to the project, so the backend works elsewhere.
+[tool.distutils.build]
+build_base = ".pyi-work/setuptools"
 
 [tool.setuptools.package-data]
-data = ["*.csv", "*.ico", "*.txt", "licenses/*.txt"]
+"ruxnetmap.data" = ["**/*"]
+"ruxnetmap.locale" = ["*.json"]
+"ruxnetmap.storage" = ["*.sql"]
+"ruxnetmap.vuln" = ["*.sql"]
+"ruxnetmap.intel" = ["*.toml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+timeout = 120
+addopts = "-q --strict-markers -m 'not lab'"
+markers = ["lab: needs the isolated laboratory (root, network namespaces)"]
+
+[tool.ruff]
+line-length = 116
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "S", "C4", "PIE", "RET", "SIM", "RUF"]
+ignore = [
+  "S101",    # assert documents an invariant for the type checker
+  "S603",    # subprocess calls use absolute paths and argument vectors
+  "RUF001", "RUF002", "RUF003",  # typographic characters are intentional
+  "SIM105", "SIM108", "RET505", "B905", "S110", "S112", "RUF012",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S", "B017"]
+"lab/*" = ["S"]
+
+[tool.mypy]
+python_version = "3.11"
+files = ["src/ruxnetmap"]
+mypy_path = "src"
+check_untyped_defs = true
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = "ruxnetmap.ui.*"
+disable_error_code = ["misc", "func-returns-value"]  # Short lambdas connected to signals.
+
+[[tool.mypy.overrides]]
+module = "ruxnetmap.net.windows"
+disable_error_code = ["attr-defined"]  # Windows-only names of ctypes, checked by the ABI tests.

@@ -1,0 +1,95 @@
+# What the packages deliver and no package manager describes.
+#
+# scripts/sbom.py reads this file to say where each delivered file comes from. THIRD_PARTY_NOTICES.md explains the same
+# components to a reader. `files` is a regular expression for the whole path inside the package.
+
+# Data delivered with the code, in every package.
+
+[[component]]
+name = "IEEE address prefixes"
+kind = "data"
+files = '(.+/)?ruxnetmap/data/oui\.csv'
+version = "2026-03-13"
+licence = "LGPL-2.1-or-later"
+texts = ["LGPL-2.1.txt"]
+url = "https://github.com/systemd/systemd/blob/main/hwdb.d/20-OUI.hwdb"
+
+[[component]]
+name = "B612"
+kind = "data"
+files = '(.+/)?ruxnetmap/data/fonts/.+'
+version = "1.008"
+licence = "OFL-1.1"
+texts = ["OFL-1.1-B612.txt"]
+url = "https://github.com/polarsys/b612"
+
+[[component]]
+name = "endoflife.date"
+kind = "data"
+files = '(.+/)?ruxnetmap/data/support\.json'
+licence = "MIT"
+texts = ["MIT-endoflife.date.txt"]
+url = "https://endoflife.date"
+
+# Libraries of other projects, delivered inside the packages of Python or of PySide6.
+
+[[component]]
+name = "Qt"
+kind = "library"
+files = '(.+/)?((lib)?Qt6\w+\.(dll|so\.6)|PySide6/(Qt/)?plugins/.+)'
+licence = "LGPL-3.0-only"
+texts = ["LGPL-3.0.txt", "GPL-3.0.txt", "Qt-components.txt"]
+url = "https://code.qt.io/cgit/qt/qt5.git/"
+cpe = "qt:qt"
+
+[[component]]
+name = "ICU"
+kind = "library"
+files = '(.+/)?libicu\w+\.so\.\d+'
+licence = "Unicode-DFS-2016"
+texts = ["ICU.txt"]
+url = "https://icu.unicode.org"
+
+[[component]]
+name = "OpenSSL"
+kind = "library"
+files = '(.+/)?lib(ssl|crypto)-3(-x64)?\.dll'
+licence = "Apache-2.0"
+texts = ["Apache-2.0.txt"]
+url = "https://www.openssl.org"
+cpe = "openssl:openssl"
+
+[[component]]
+name = "SQLite"
+kind = "library"
+files = '(.+/)?sqlite3\.dll'
+licence = "blessing"        # public domain, without conditions
+url = "https://www.sqlite.org"
+cpe = "sqlite:sqlite"
+
+[[component]]
+name = "libffi"
+kind = "library"
+files = '(.+/)?libffi-\d+\.dll'
+licence = "MIT"
+texts = ["MIT-libffi.txt"]
+url = "https://sourceware.org/libffi/"
+
+[[component]]
+name = "Microsoft Visual C++ runtime"
+kind = "library"
+files = '(.+/)?((msvcp|vcruntime|concrt|vccorlib|vcomp|vcamp)140\w*|ucrtbase|api-ms-win-[\w-]+)\.dll'
+terms = "Redistributable code of Microsoft Visual Studio"
+url = "https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist"
+
+# Python packages that offer a choice of licences, or that do not declare theirs as an SPDX expression.
+
+[licences]
+"jaraco.classes" = "MIT"
+"pyasn1" = "BSD-2-Clause"
+"pyinstaller" = "GPL-2.0-or-later WITH Bootloader-exception"
+"pyinstaller-hooks-contrib" = "Apache-2.0"        # of the runtime hooks, the only part that is delivered
+"PySide6_Essentials" = "LGPL-3.0-only"
+"pysnmp" = "BSD-2-Clause"
+"pywin32-ctypes" = "BSD-3-Clause"
+"shiboken6" = "LGPL-3.0-only"

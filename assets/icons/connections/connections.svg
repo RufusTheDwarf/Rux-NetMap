@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Connections: a network port with its link light on</title>
+  <path fill="#408598" d="M1 4H62V50H52V60H11V50H1Z"/>
+  <path fill="#12303b" d="M7 18H56V44H46V54H17V44H7Z"/>
+  <path fill="#e2a45c" d="M9 18H12V31H9ZM15 18H18V31H15ZM21 18H24V31H21ZM27 18H30V31H27ZM33 18H36V31H33ZM39 18H42V31H39ZM45 18H48V31H45ZM51 18H54V31H51Z"/>
+  <path fill="#7fe3c8" d="M7 8H20V14H7Z"/>
+  <path fill="#23586a" d="M43 8H56V14H43Z"/>
+</svg>

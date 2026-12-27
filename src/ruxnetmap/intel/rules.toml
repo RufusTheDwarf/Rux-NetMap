@@ -1,0 +1,742 @@
+# Classification rules, evaluated locally and in a deterministic way.
+#
+# Each rule adds a weight (0-100) to one device type when its conditions hold. Rules are
+# grouped by family of evidence: only the strongest rule of a family counts, then families
+# combine as independent evidence. Port numbers alone can never exceed 35, so they never
+# make a type probable by themselves.
+#
+# Conditions
+#   attribute + match   regular expression on any claim of an attribute
+#   service + match     regular expression on the software of an identified service
+#   service             name of a service identified by its protocol, not by its port number
+#   port                "tcp/9100" is open
+
+family_caps = { port = 35 }
+
+# Announcements made by the device itself
+
+[[rule]]
+id = "mdns-printer"
+type = "printer"
+family = "mdns"
+weight = 80
+any = [{ attribute = "mdns.service", match = '^_(pdl-datastream|printer|ipps?|uscans?)\._tcp' }]
+none = [{ attribute = "mdns.service", match = '^_(device-info|smb|afpovertcp|rfb|sftp-ssh)\._tcp' }]
+why = "Announces printing or scanning over DNS-SD"
+
+[[rule]]
+id = "mdns-airplay-tv"
+type = "smart-tv"
+family = "mdns"
+weight = 70
+any = [
+  { attribute = "mdns.service", match = '^_(androidtvremote2?|amzn-wplay|viziocast|sonybravia|lgsmarttv|samsungmsf)\._tcp' },
+  { attribute = "model", match = '^AppleTV|Chromecast|Bravia|webOS TV|BRAVIA|Fire TV' },
+]
+why = "Announces a television or media player service"
+
+[[rule]]
+id = "mdns-cast-audio"
+type = "iot"
+family = "mdns"
+weight = 70
+any = [
+  { attribute = "mdns.service", match = '^_(sonos|spotify-connect|hap|hue|matter|matterc|esphomelib|shelly|elg|aqara|nanoleafapi|wled|miio|tplink|home-assistant)\._(tcp|udp)' },
+  { attribute = "model", match = '^AudioAccessory|Nest (Mini|Audio|Hub)|Google Home|HomePod|^Echo' },
+]
+none = [{ attribute = "mdns.service", match = '^_(androidtvremote2?|smb|ssh|rfb|workstation)\._tcp' }]
+why = "Announces a home automation or speaker service"
+
+[[rule]]
+id = "mdns-nas"
+type = "nas"
+family = "mdns"
+weight = 75
+any = [
+  { attribute = "mdns.service", match = '^_(qmobile|qdiscover|synology|adisk|readynas)\._tcp' },
+  { attribute = "model", match = 'DiskStation|RackStation|Synology|TS-\d|TimeCapsule|ReadyNAS|My ?Cloud|TrueNAS' },
+]
+why = "Announces a network storage service"
+
+[[rule]]
+id = "apple-phone"
+type = "smartphone"
+family = "model"
+weight = 90
+any = [{ attribute = "model", match = '^iPhone|^SM-[AGNSF]\d|^Pixel \d|^moto ' }]
+why = "The model is a telephone"
+
+[[rule]]
+id = "apple-tablet"
+type = "tablet"
+family = "model"
+weight = 90
+any = [{ attribute = "model", match = '^iPad|^SM-[TXP]\d|Galaxy Tab|^Lenovo TB' }]
+why = "The model is a tablet"
+
+[[rule]]
+id = "model-laptop"
+type = "laptop"
+family = "model"
+weight = 90
+any = [{ attribute = "model", match = '^MacBook|ThinkPad|Latitude|XPS 1[3-7]|EliteBook|ProBook|ZenBook|Surface (Laptop|Book|Pro)' }]
+why = "The model is a laptop"
+
+[[rule]]
+id = "model-desktop"
+type = "desktop"
+family = "model"
+weight = 88
+any = [{ attribute = "model", match = '^(iMac|Macmini|MacPro|Mac Studio)|OptiPlex|ThinkCentre|EliteDesk|ProDesk' }]
+why = "The model is a desktop computer"
+
+[[rule]]
+id = "model-server"
+type = "server"
+family = "model"
+weight = 90
+any = [{ attribute = "model", match = 'PowerEdge|ProLiant|ThinkSystem|System x|PRIMERGY|UCS' }]
+why = "The model is a server"
+
+[[rule]]
+id = "model-switch"
+type = "switch"
+family = "model"
+weight = 88
+any = [{ attribute = "model", match = 'Catalyst|WS-C\d|^C9[2-6]00|\bN[2-9]K-|ProCurve|\bEX[2-4]\d00|^USW|^US-\d|UniFi Switch|\bGS\d{3}|\bCRS\d|\bSG\d{3}' }]
+why = "The model is a switch"
+
+[[rule]]
+id = "model-access-point"
+type = "access-point"
+family = "model"
+weight = 88
+any = [{ attribute = "model", match = '^(UAP|U6|U7|NanoHD)|AIR-(AP|CAP|LAP)|^AP-\d|\bMR\d{2}\b|\bEAP\d{3}|Instant On AP|WAP\d{3}|\bR[56]\d0\b.*Ruckus' }]
+why = "The model is a wireless access point"
+
+[[rule]]
+id = "model-router"
+type = "router"
+family = "model"
+weight = 85
+any = [{ attribute = "model", match = 'FRITZ!Box|Livebox|Internet-Box|\bISR\d|\bASR\d|^RB\d|\bCCR\d|\bUDM|\bUSG|EdgeRouter|Archer|\bRT-(AC|AX|BE)\d|Nighthawk|Speedport|Connect Box' }]
+why = "The model is a router"
+
+[[rule]]
+id = "model-firewall"
+type = "firewall"
+family = "model"
+weight = 90
+any = [{ attribute = "model", match = 'FortiGate|\bASA\s?55|\bFPR\d|\bPA-\d|SonicWall|Firebox|\bXGS?\s?\d|\bSRX\d' }]
+why = "The model is a firewall"
+
+[[rule]]
+id = "model-camera"
+type = "camera"
+family = "model"
+weight = 88
+any = [{ attribute = "model", match = '^DS-2|IPC-|Network Camera|AXIS [A-Z]\d|\bNVR\b|IP ?Camera|UVC ' }]
+why = "The model is a camera"
+
+[[rule]]
+id = "model-printer"
+type = "printer"
+family = "model"
+weight = 90
+any = [{ attribute = "model", match = 'LaserJet|OfficeJet|DeskJet|PageWide|imageRUNNER|PIXMA|ECOSYS|TASKalfa|WorkForce|EcoTank|\bHL-|\bMFC-|\bDCP-|bizhub|Phaser|VersaLink|Aficio' }]
+why = "The model is a printer"
+
+# UPnP descriptions
+
+[[rule]]
+id = "upnp-gateway"
+type = "router"
+family = "upnp"
+weight = 80
+any = [{ attribute = "upnp.type", match = 'InternetGatewayDevice|WANDevice|WANConnectionDevice' }]
+why = "Announces an Internet gateway over UPnP"
+
+[[rule]]
+id = "upnp-access-point"
+type = "access-point"
+family = "upnp"
+weight = 65
+any = [{ attribute = "upnp.type", match = 'WLANAccessPointDevice|WFADevice' }]
+none = [{ attribute = "upnp.type", match = 'InternetGatewayDevice' }]
+why = "Announces a wireless access point over UPnP"
+
+[[rule]]
+id = "upnp-tv"
+type = "smart-tv"
+family = "upnp"
+weight = 60
+any = [{ attribute = "upnp.type", match = 'MediaRenderer|dial-multiscreen|:tvdevice:|RokuExternal|MainTVAgent' }]
+none = [{ attribute = "upnp.type", match = 'ZonePlayer' }]
+why = "Announces a media renderer over UPnP"
+
+[[rule]]
+id = "upnp-nas"
+type = "nas"
+family = "upnp"
+weight = 40
+any = [{ attribute = "upnp.type", match = 'MediaServer' }]
+why = "Announces a media server over UPnP"
+
+[[rule]]
+id = "upnp-printer"
+type = "printer"
+family = "upnp"
+weight = 85
+any = [{ attribute = "upnp.type", match = 'device:(Printer|Scanner)' }]
+why = "Announces a printer over UPnP"
+
+[[rule]]
+id = "upnp-iot"
+type = "iot"
+family = "upnp"
+weight = 75
+any = [{ attribute = "upnp.type", match = 'ZonePlayer|BinaryLight|DimmableLight|Belkin:device|hue-bridge|IpBridge' }]
+why = "Announces a home automation device over UPnP"
+
+[[rule]]
+id = "onvif-camera"
+type = "camera"
+family = "upnp"
+weight = 85
+any = [{ attribute = "upnp.type", match = 'NetworkVideoTransmitter|onvif' }, { attribute = "mdns.service", match = '^_(axis-video|onvif|nvstream-cam)\._tcp' }]
+why = "Announces a network video transmitter"
+
+# Management information
+
+[[rule]]
+id = "snmp-printer"
+type = "printer"
+family = "snmp"
+weight = 95
+any = [{ attribute = "snmp.capability", match = 'printer' }, { attribute = "snmp.objectid", match = '^1\.3\.6\.1\.4\.1\.(11\.2\.3\.9|2435\.2\.3\.9|641|253\.8\.62|1347\.41|1602\.4)\.' }]
+why = "Implements the printer MIB or a printer object identifier"
+
+[[rule]]
+id = "snmp-switch"
+type = "switch"
+family = "snmp"
+weight = 85
+all = [{ attribute = "snmp.capability", match = 'bridge' }]
+none = [{ attribute = "snmp.capability", match = 'router' }, { attribute = "os", match = 'Linux|Windows|FreeBSD|ESX' }]
+why = "Implements the bridge MIB without routing"
+
+[[rule]]
+id = "snmp-layer3-switch"
+type = "switch"
+family = "snmp"
+weight = 60
+all = [{ attribute = "snmp.capability", match = 'bridge' }, { attribute = "snmp.capability", match = 'router' }]
+none = [{ attribute = "os", match = 'Linux|Windows|FreeBSD|ESX' }]
+why = "Implements the bridge MIB and routes packets"
+
+[[rule]]
+id = "snmp-router"
+type = "router"
+family = "snmp"
+weight = 60
+all = [{ attribute = "snmp.capability", match = 'router' }]
+none = [{ attribute = "snmp.capability", match = 'bridge' }, { attribute = "os", match = 'Linux|Windows|FreeBSD|ESX' }]
+why = "Declares a routing function over SNMP"
+
+[[rule]]
+id = "snmp-description-switch"
+type = "switch"
+family = "snmp"
+weight = 85
+any = [{ attribute = "snmp.description", match = '\bswitch\b|\bC(29[1-7]\d|35[0-6]\d|3750)\w* Software' }]
+none = [{ attribute = "os", match = 'Linux|Windows|FreeBSD|ESX' }]
+why = "The description published over SNMP is the one of a switch"
+
+[[rule]]
+id = "snmp-access-point"
+type = "access-point"
+family = "snmp"
+weight = 85
+any = [{ attribute = "snmp.capability", match = '^wlan$' }, { attribute = "snmp.description", match = '\baccess point\b|-K9W[78]-' }]
+none = [{ attribute = "snmp.capability", match = '^router$' }, { attribute = "os", match = 'Linux|Windows|FreeBSD|ESX' }]
+why = "Joins a radio to a cable, without routing"
+
+[[rule]]
+id = "snmp-firewall"
+type = "firewall"
+family = "snmp"
+weight = 85
+any = [{ attribute = "snmp.description", match = '\bfirewall\b' }, { attribute = "snmp.objectid", match = '^1\.3\.6\.1\.4\.1\.12356\.101\.' }]
+none = [{ attribute = "os", match = 'Linux|Windows|FreeBSD|ESX' }]
+why = "The description or the identifier published over SNMP is the one of a firewall"
+
+[[rule]]
+id = "snmp-camera"
+type = "camera"
+family = "snmp"
+weight = 85
+any = [{ attribute = "snmp.description", match = '\b(network|ip) camera\b' }]
+why = "The description published over SNMP is the one of a camera"
+
+[[rule]]
+id = "cdp-capability-switch"
+type = "switch"
+family = "lldp"
+weight = 75
+any = [{ attribute = "cdp.capability", match = '^switch$' }]
+none = [{ attribute = "cdp.capability", match = '^(host|telephone)$' }, { attribute = "model", match = 'VMware' }, { attribute = "os", match = 'Linux|Windows|FreeBSD|ESX' }]
+why = "Declares a switching function over CDP"
+
+[[rule]]
+id = "cdp-capability-router"
+type = "router"
+family = "lldp"
+weight = 60
+any = [{ attribute = "cdp.capability", match = '^router$' }]
+none = [{ attribute = "cdp.capability", match = '^(switch|host|telephone)$' }]
+why = "Declares a routing function over CDP"
+
+[[rule]]
+id = "lldp-capability-bridge"
+type = "switch"
+family = "lldp"
+weight = 80
+any = [{ attribute = "lldp.capability", match = 'bridge' }]
+none = [{ attribute = "lldp.capability", match = 'router|wlan|telephone|station' }]
+why = "Declares a bridge function over LLDP"
+
+[[rule]]
+id = "lldp-capability-wlan"
+type = "access-point"
+family = "lldp"
+weight = 85
+any = [{ attribute = "lldp.capability", match = 'wlan' }]
+why = "Declares a wireless access point function over LLDP"
+
+[[rule]]
+id = "lldp-capability-router"
+type = "router"
+family = "lldp"
+weight = 60
+any = [{ attribute = "lldp.capability", match = 'router' }]
+why = "Declares a routing function over LLDP"
+
+# Role on the network
+
+[[rule]]
+id = "gateway"
+type = "router"
+family = "role"
+weight = 60
+any = [{ attribute = "role", match = '^(gateway|ndp-router)$' }]
+why = "Is used as a gateway by this computer or announces itself as an IPv6 router"
+
+[[rule]]
+id = "path-router"
+type = "router"
+family = "role"
+weight = 50
+any = [{ attribute = "role", match = '^path-hop$' }]
+why = "Forwards packets on an observed path"
+
+# Operating system
+
+[[rule]]
+id = "os-hypervisor"
+type = "hypervisor"
+family = "os"
+weight = 95
+any = [
+  { attribute = "os", match = 'ESXi|Proxmox|XenServer|XCP-ng|Hyper-V Server' },
+  { service = "", match = 'VMware ESXi|VMware Authentication Daemon|Proxmox' },
+  { attribute = "http.title", match = 'Proxmox Virtual Environment|VMware ESXi|XCP-ng' },
+]
+why = "Runs a hypervisor"
+
+[[rule]]
+id = "os-firewall"
+type = "firewall"
+family = "os"
+weight = 88
+any = [{ attribute = "os", match = 'pfSense|OPNsense|FortiOS|PAN-OS|Cisco ASA|Check Point|SonicOS' }, { attribute = "http.title", match = 'pfSense|OPNsense|FortiGate|SonicWall|WatchGuard' }]
+why = "Runs a firewall system"
+
+[[rule]]
+id = "os-router"
+type = "router"
+family = "os"
+weight = 75
+any = [{ attribute = "os", match = 'OpenWrt|DD-WRT|RouterOS|EdgeOS|Cisco IOS XR' }, { attribute = "http.title", match = 'RouterOS|OpenWrt|FRITZ!Box|Livebox|Internet-Box' }]
+why = "Runs a router system"
+
+[[rule]]
+id = "os-nas"
+type = "nas"
+family = "os"
+weight = 88
+any = [{ attribute = "os", match = 'Synology|DSM|QTS|QuTS|TrueNAS|FreeNAS|Unraid' }, { attribute = "http.title", match = 'Synology|QNAP|TrueNAS|DiskStation|Unraid' }]
+why = "Runs a storage system"
+
+[[rule]]
+id = "os-server"
+type = "server"
+family = "os"
+weight = 80
+any = [{ attribute = "os", match = 'Windows Server|Red Hat Enterprise|Rocky|AlmaLinux|CentOS|SUSE Linux Enterprise|Solaris|AIX|HP-UX' }]
+why = "Runs a server operating system"
+
+[[rule]]
+id = "os-linux-server"
+type = "server"
+family = "os"
+weight = 45
+any = [{ attribute = "os", match = 'Ubuntu|Debian|FreeBSD|OpenBSD|Alpine|Amazon Linux' }]
+why = "Runs an operating system often used on servers"
+
+[[rule]]
+id = "os-workstation"
+type = "desktop"
+family = "os"
+weight = 60
+any = [{ attribute = "os", match = 'Windows (XP|Vista|7|8|10|11)\b|macOS|Mac OS X' }]
+none = [{ attribute = "os", match = 'Windows Server' }]
+why = "Runs a workstation operating system. Desktop and laptop cannot be told apart from the network"
+
+[[rule]]
+id = "os-phone"
+type = "smartphone"
+family = "os"
+weight = 55
+any = [{ attribute = "os", match = '(?-i:^(Apple )?iOS)|^Android|iPhone OS' }]
+why = "Runs a mobile operating system. It can also be a tablet or a media player"
+
+[[rule]]
+id = "nmap-device-type"
+type = "router"
+family = "nmap"
+weight = 45
+any = [{ attribute = "nmap.devicetype", match = '^(router|broadband router)$' }]
+why = "Nmap recognises the behaviour of a router"
+
+[[rule]]
+id = "nmap-switch"
+type = "switch"
+family = "nmap"
+weight = 50
+any = [{ attribute = "nmap.devicetype", match = '^(switch|hub|bridge)$' }]
+why = "Nmap recognises the behaviour of a switch"
+
+[[rule]]
+id = "nmap-wap"
+type = "access-point"
+family = "nmap"
+weight = 45
+any = [{ attribute = "nmap.devicetype", match = '^WAP$' }]
+why = "Nmap recognises the behaviour of a wireless access point"
+
+[[rule]]
+id = "nmap-firewall"
+type = "firewall"
+family = "nmap"
+weight = 50
+any = [{ attribute = "nmap.devicetype", match = '^(firewall|security-misc)$' }]
+why = "Nmap recognises the behaviour of a firewall"
+
+[[rule]]
+id = "nmap-printer"
+type = "printer"
+family = "nmap"
+weight = 65
+any = [{ attribute = "nmap.devicetype", match = '^(printer|print server)$' }]
+why = "Nmap recognises a printer"
+
+[[rule]]
+id = "nmap-storage"
+type = "nas"
+family = "nmap"
+weight = 50
+any = [{ attribute = "nmap.devicetype", match = '^storage-misc$' }]
+why = "Nmap recognises a storage device"
+
+[[rule]]
+id = "nmap-camera"
+type = "camera"
+family = "nmap"
+weight = 60
+any = [{ attribute = "nmap.devicetype", match = '^webcam$' }]
+why = "Nmap recognises a camera"
+
+[[rule]]
+id = "nmap-console"
+type = "game-console"
+family = "nmap"
+weight = 60
+any = [{ attribute = "nmap.devicetype", match = '^game console$' }]
+why = "Nmap recognises a game console"
+
+[[rule]]
+id = "nmap-media"
+type = "smart-tv"
+family = "nmap"
+weight = 45
+any = [{ attribute = "nmap.devicetype", match = '^media device$' }]
+why = "Nmap recognises a media device"
+
+[[rule]]
+id = "nmap-phone"
+type = "smartphone"
+family = "nmap"
+weight = 45
+any = [{ attribute = "nmap.devicetype", match = '^(phone|PDA)$' }]
+why = "Nmap recognises a telephone"
+
+# Virtual machines, containers, cloud
+
+[[rule]]
+id = "virtual-mac"
+type = "virtual-machine"
+family = "virtual"
+weight = 85
+any = [{ attribute = "nic.role", match = '^virtual$' }]
+none = [{ attribute = "nic.platform", match = '^Docker$' }]
+why = "The network card address was generated by a hypervisor"
+
+[[rule]]
+id = "kubernetes"
+type = "kubernetes-node"
+family = "services"
+weight = 85
+any = [{ service = "", match = 'kubelet|Kubernetes|Golang net/http.*kube' }, { attribute = "tls.subject", match = 'kube-apiserver|system:node:|kubelet' }]
+why = "Exposes a Kubernetes component"
+
+[[rule]]
+id = "container-host"
+type = "container-host"
+family = "services"
+weight = 75
+any = [{ service = "docker" }, { service = "", match = 'Docker|Portainer|containerd' }]
+why = "Exposes a container engine or its console"
+
+[[rule]]
+id = "cloud"
+type = "cloud-instance"
+family = "name"
+weight = 80
+any = [{ attribute = "hostname", match = 'compute(-\d+)?\.amazonaws\.com$|\.cloudapp\.(azure|net)|\.googleusercontent\.com$|\.compute\.internal$|\.internal\.cloudapp\.net$' }]
+why = "The name belongs to a cloud provider"
+
+# Services identified by their protocol
+
+[[rule]]
+id = "service-printer"
+type = "printer"
+family = "services"
+weight = 70
+any = [{ service = "jetdirect|printer|ipp", match = '^(?!CUPS).+' }, { service = "", match = 'LaserJet|JetDirect|printer|Printer' }]
+why = "Exposes an identified printing service"
+
+[[rule]]
+id = "service-camera"
+type = "camera"
+family = "services"
+weight = 70
+any = [{ service = "rtsp" }, { attribute = "http.title", match = 'Network Camera|IP ?Camera|IPCamera|NVR' }, { attribute = "http.server", match = 'Hikvision|App-webs|DNVRS|DVRDVS' }]
+why = "Exposes a video stream or a camera console"
+
+[[rule]]
+id = "service-industrial"
+type = "industrial"
+family = "services"
+weight = 75
+any = [{ service = "modbus|iso-tsap|s7comm|ethernetip-2|EtherNet-IP|bacnet|dnp3|opcua|opc-ua|fox|codesys" }]
+why = "Exposes an industrial protocol"
+
+[[rule]]
+id = "service-domain-controller"
+type = "server"
+family = "services"
+weight = 85
+all = [{ service = "kerberos-sec|kerberos" }, { service = "ldap" }]
+why = "Exposes directory and authentication services"
+
+[[rule]]
+id = "service-database"
+type = "server"
+family = "services"
+weight = 60
+any = [{ service = "mysql|postgresql|ms-sql-s|oracle|oracle-tns|mongodb|redis|elasticsearch|cassandra|amqp" }]
+why = "Exposes a database or a message broker"
+
+[[rule]]
+id = "service-mail"
+type = "server"
+family = "services"
+weight = 60
+any = [{ service = "smtp|imap|pop3", match = 'Postfix|Exim|Exchange|Dovecot|Sendmail|hMailServer' }]
+why = "Exposes a mail service"
+
+[[rule]]
+id = "service-web"
+type = "server"
+family = "services"
+weight = 40
+any = [{ service = "http|https", match = 'nginx|Apache httpd|IIS|Caddy|LiteSpeed|Tomcat|Jetty|HAProxy|Traefik' }]
+why = "Exposes a general purpose web server"
+
+[[rule]]
+id = "service-routing"
+type = "router"
+family = "services"
+weight = 70
+any = [{ service = "bgp|ldp|winbox|mikrotik-btest|routeros-api" }, { service = "", match = 'MikroTik' }]
+why = "Exposes a routing protocol or a router console"
+
+# Manufacturer
+
+[[rule]]
+id = "maker-type"
+type = "*"
+family = "maker"
+weight = 0
+any = [{ attribute = "maker.type", match = '.' }]
+why = "Almost everything this manufacturer sells belongs to this category"
+
+[[rule]]
+id = "imported-type"
+type = "*"
+family = "import"
+weight = 100
+any = [{ attribute = "imported.type", match = '^[a-z-]+$' }]
+why = "An imported file gives this type, and nobody verified it"
+
+# Host name conventions, weak by nature
+
+[[rule]]
+id = "name-phone"
+type = "smartphone"
+family = "name"
+weight = 50
+any = [{ attribute = "hostname", match = '^(iphone|.*s?-iphone|galaxy-[aszm]\d|pixel-\d|redmi|oneplus|huawei-p\d)' }]
+why = "The host name follows the convention of a telephone"
+
+[[rule]]
+id = "name-tablet"
+type = "tablet"
+family = "name"
+weight = 50
+any = [{ attribute = "hostname", match = '^(ipad|.*s?-ipad|galaxy-tab)' }]
+why = "The host name follows the convention of a tablet"
+
+[[rule]]
+id = "name-laptop"
+type = "laptop"
+family = "name"
+weight = 40
+any = [{ attribute = "hostname", match = '^(laptop-|.*-laptop|macbook|.*-macbook|.*-mbp\b|thinkpad|notebook)' }]
+why = "The host name follows the convention of a laptop"
+
+[[rule]]
+id = "name-desktop"
+type = "desktop"
+family = "name"
+weight = 40
+any = [{ attribute = "hostname", match = '^(desktop-|.*-desktop|imac|.*-imac|pc-|.*-pc\b|ws-\d|workstation)' }]
+why = "The host name follows the convention of a desktop computer"
+
+[[rule]]
+id = "name-server"
+type = "server"
+family = "name"
+weight = 35
+any = [{ attribute = "hostname", match = '^(srv|server|.*-srv\d*\b|dc\d+\b|web\d|db\d|mail\d?\b|sql\d?)' }]
+why = "The host name follows the convention of a server"
+
+[[rule]]
+id = "name-printer"
+type = "printer"
+family = "name"
+weight = 50
+any = [{ attribute = "hostname", match = '^(npi[0-9a-f]{6}|brw?n?[0-9a-f]{12}|epson[0-9a-f]{6}|canon[0-9a-f]{6}|kmbt|printer|imprimante|prn|hp[0-9a-f]{6}$)' }]
+why = "The host name follows the convention of a printer"
+
+[[rule]]
+id = "name-network"
+type = "switch"
+family = "name"
+weight = 35
+any = [{ attribute = "hostname", match = '^(sw\d|switch|.*-sw\d+\b|core-sw|access-sw)' }]
+why = "The host name follows the convention of a switch"
+
+[[rule]]
+id = "name-router"
+type = "router"
+family = "name"
+weight = 40
+any = [{ attribute = "hostname", match = '^(router|gateway|gw\d?\b|rtr|fritz\.box|livebox|internetbox|speedport|.*-gw\d*\b)' }]
+why = "The host name follows the convention of a router"
+
+[[rule]]
+id = "name-firewall"
+type = "firewall"
+family = "name"
+weight = 40
+any = [{ attribute = "hostname", match = '^(fw\d?\b|firewall|pfsense|opnsense|fortigate|.*-fw\d*\b)' }]
+why = "The host name follows the convention of a firewall"
+
+[[rule]]
+id = "name-ap"
+type = "access-point"
+family = "name"
+weight = 35
+any = [{ attribute = "hostname", match = '^(ap\d|ap-|.*-ap\d+\b|uap|wap\d?\b|accesspoint)' }]
+why = "The host name follows the convention of an access point"
+
+[[rule]]
+id = "name-nas"
+type = "nas"
+family = "name"
+weight = 40
+any = [{ attribute = "hostname", match = '^(nas\d?\b|.*-nas\d*\b|diskstation|rackstation|truenas|freenas|qnap)' }]
+why = "The host name follows the convention of a storage device"
+
+# Open ports without identified software. Capped at 35.
+
+[[rule]]
+id = "port-printer"
+type = "printer"
+family = "port"
+weight = 35
+any = [{ port = "tcp/9100" }, { port = "tcp/515" }]
+why = "Printing ports are open"
+
+[[rule]]
+id = "port-camera"
+type = "camera"
+family = "port"
+weight = 25
+any = [{ port = "tcp/554" }, { port = "tcp/37777" }]
+why = "Video streaming ports are open"
+
+[[rule]]
+id = "port-hypervisor"
+type = "hypervisor"
+family = "port"
+weight = 35
+any = [{ port = "tcp/902" }, { port = "tcp/8006" }]
+why = "Hypervisor management ports are open"
+
+[[rule]]
+id = "port-windows"
+type = "desktop"
+family = "port"
+weight = 20
+all = [{ port = "tcp/135" }, { port = "tcp/445" }]
+why = "Windows service ports are open"
+
+[[rule]]
+id = "port-industrial"
+type = "industrial"
+family = "port"
+weight = 30
+any = [{ port = "tcp/502" }, { port = "tcp/102" }, { port = "tcp/44818" }, { port = "tcp/20000" }]
+why = "Industrial protocol ports are open"

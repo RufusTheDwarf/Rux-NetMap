@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- scripts/package.py writes the version, the date and the kind of the release. -->
+<component type="desktop-application">
+  <id>io.github.rufusthedwarf.RuxNetMap</id>
+  <metadata_license>MIT</metadata_license>
+  <project_license>MIT</project_license>
+  <name>Rux-NetMap</name>
+  <summary>Discover, document, diagnose and audit your networks</summary>
+  <summary xml:lang="fr">Découvrir, documenter, diagnostiquer et auditer vos réseaux</summary>
+  <developer id="io.github.rufusthedwarf">
+    <name>Onlyrutsuu</name>
+  </developer>
+  <description>
+    <p>
+      Rux-NetMap helps the person who administers a network to know what is connected to it. It finds the devices,
+      identifies them with the evidence of each value, draws their relations and reports what should be corrected.
+    </p>
+    <p xml:lang="fr">
+      Rux-NetMap aide la personne qui administre un réseau à savoir ce qui y est connecté. Il trouve les appareils,
+      les identifie en donnant la preuve de chaque valeur, dessine leurs relations et signale ce qu’il faut corriger.
+    </p>
+    <ul>
+      <li>Discovery inside a perimeter that you declare, after your confirmation, with or without Nmap</li>
+      <li xml:lang="fr">Découverte dans un périmètre que vous déclarez, après votre confirmation, avec ou sans Nmap</li>
+      <li>Inventory with its history, maps, comparisons, reports and exports</li>
+      <li xml:lang="fr">Inventaire avec son historique, cartes, comparaisons, rapports et exports</li>
+      <li>Diagnostics that start from a symptom, one check after the other</li>
+      <li xml:lang="fr">Diagnostics à partir d’un symptôme, une vérification après l’autre</li>
+      <li>Everything stays on this computer, without account and without telemetry</li>
+      <li xml:lang="fr">Tout reste sur cet ordinateur, sans compte et sans télémétrie</li>
+    </ul>
+  </description>
+  <launchable type="desktop-id">rux-netmap.desktop</launchable>
+  <icon type="stock">rux-netmap</icon>
+  <categories>
+    <category>Network</category>
+    <category>Monitor</category>
+  </categories>
+  <provides>
+    <binary>rux-netmap</binary>
+    <binary>ruxnetmap</binary>
+  </provides>
+  <url type="homepage">https://github.com/RufusTheDwarf/Rux-NetMap</url>
+  <url type="bugtracker">https://github.com/RufusTheDwarf/Rux-NetMap/issues</url>
+  <url type="vcs-browser">https://github.com/RufusTheDwarf/Rux-NetMap</url>
+  <content_rating type="oars-1.1" />
+  <releases>
+    <release version="@VERSION@" date="@DATE@" type="@TYPE@" />
+  </releases>
+</component>

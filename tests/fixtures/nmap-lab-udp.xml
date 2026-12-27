@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nmaprun>
+<?xml-stylesheet href="file:///usr/share/nmap/nmap.xsl" type="text/xsl"?>
+<!-- Nmap 7.94SVN scan initiated Wed Dec 23 16:17:43 2026 as: /usr/bin/nmap -&#45;datadir /usr/share/nmap -&#45;privileged -sU -p U:53,67,69,111,123,137,161,500,623,1900,5353 -n -Pn -&#45;max-rate 100 -&#45;host-timeout 30m -&#45;stats-every 2s -sV -&#45;version-intensity 2 -&#45;script ssl-cert,ssh-hostkey,ssh2-enum-algos,sshv1,sslv2,http-title,http-security-headers,smb-protocols,smb2-security-mode,smb-security-mode,smb-os-discovery,nbstat,rdp-enum-encryption,rdp-ntlm-info,snmp-info,ntp-info,rpcinfo,nfs-showmount,dns-recursion,dns-nsid,mysql-info,ms-sql-info,mongodb-info,redis-info,vnc-info,ldap-rootdse,smtp-commands,imap-capabilities,pop3-capabilities,ftp-syst,cups-info,ipmi-version -&#45;script-timeout 60s -iL - -oX - -->
+<nmaprun scanner="nmap" args="/usr/bin/nmap -&#45;datadir /usr/share/nmap -&#45;privileged -sU -p U:53,67,69,111,123,137,161,500,623,1900,5353 -n -Pn -&#45;max-rate 100 -&#45;host-timeout 30m -&#45;stats-every 2s -sV -&#45;version-intensity 2 -&#45;script ssl-cert,ssh-hostkey,ssh2-enum-algos,sshv1,sslv2,http-title,http-security-headers,smb-protocols,smb2-security-mode,smb-security-mode,smb-os-discovery,nbstat,rdp-enum-encryption,rdp-ntlm-info,snmp-info,ntp-info,rpcinfo,nfs-showmount,dns-recursion,dns-nsid,mysql-info,ms-sql-info,mongodb-info,redis-info,vnc-info,ldap-rootdse,smtp-commands,imap-capabilities,pop3-capabilities,ftp-syst,cups-info,ipmi-version -&#45;script-timeout 60s -iL - -oX -" start="1798042663" startstr="Wed Dec 23 16:17:43 2026" version="7.94SVN" xmloutputversion="1.05">
+<scaninfo type="udp" protocol="udp" numservices="11" services="53,67,69,111,123,137,161,500,623,1900,5353"/>
+<verbose level="0"/>
+<debugging level="0"/>
+<host starttime="1798042663" endtime="1798042733"><status state="up" reason="user-set" reason_ttl="0"/>
+<address addr="192.168.60.2" addrtype="ipv4"/>
+<hostnames>
+</hostnames>
+<ports><port protocol="udp" portid="53"><state state="closed" reason="port-unreach" reason_ttl="63"/><service name="domain" method="table" conf="3"/></port>
+<port protocol="udp" portid="67"><state state="closed" reason="port-unreach" reason_ttl="63"/><service name="dhcps" method="table" conf="3"/></port>
+<port protocol="udp" portid="69"><state state="closed" reason="port-unreach" reason_ttl="63"/><service name="tftp" method="table" conf="3"/></port>
+<port protocol="udp" portid="111"><state state="closed" reason="port-unreach" reason_ttl="63"/><service name="rpcbind" method="table" conf="3"/></port>
+<port protocol="udp" portid="123"><state state="closed" reason="port-unreach" reason_ttl="63"/><service name="ntp" method="table" conf="3"/></port>
+<port protocol="udp" portid="137"><state state="closed" reason="port-unreach" reason_ttl="63"/><service name="netbios-ns" method="table" conf="3"/></port>
+<port protocol="udp" portid="161"><state state="open" reason="udp-response" reason_ttl="63"/><service name="snmp" product="net-snmp; net-snmp SNMPv3 server" method="probed" conf="10"><cpe>cpe:/a:net-snmp:net-snmp</cpe></service><script id="snmp-info" output="&#xa;  enterprise: net-snmp&#xa;  engineIDFormat: unknown&#xa;  engineIDData: fd8efd0d66f32b6b00000000&#xa;  snmpEngineBoots: 1&#xa;  snmpEngineTime: 3m41s"><elem key="enterprise">net-snmp</elem>
+<elem key="engineIDFormat">unknown</elem>
+<elem key="engineIDData">fd8efd0d66f32b6b00000000</elem>
+<elem key="snmpEngineBoots">1</elem>
+<elem key="snmpEngineTime">3m41s</elem>
+</script></port>
+<port protocol="udp" portid="500"><state state="closed" reason="port-unreach" reason_ttl="63"/><service name="isakmp" method="table" conf="3"/></port>
+<port protocol="udp" portid="623"><state state="closed" reason="port-unreach" reason_ttl="63"/><service name="asf-rmcp" method="table" conf="3"/></port>
+<port protocol="udp" portid="1900"><state state="closed" reason="port-unreach" reason_ttl="63"/><service name="upnp" method="table" conf="3"/></port>
+<port protocol="udp" portid="5353"><state state="closed" reason="port-unreach" reason_ttl="63"/><service name="zeroconf" method="table" conf="3"/></port>
+</ports>
+<times srtt="87" rttvar="364" to="100000"/>
+</host>
+<host starttime="1798042663" endtime="1798042733"><status state="up" reason="user-set" reason_ttl="0"/>
+<address addr="192.168.60.10" addrtype="ipv4"/>
+<hostnames>
+</hostnames>
+<ports><port protocol="udp" portid="53"><state state="closed" reason="port-unreach" reason_ttl="63"/><service name="domain" method="table" conf="3"/></port>
+<port protocol="udp" portid="67"><state state="open|filtered" reason="no-response" reason_ttl="0"/><service name="dhcps" method="table" conf="3"/></port>
+<port protocol="udp" portid="69"><state state="closed" reason="port-unreach" reason_ttl="63"/><service name="tftp" method="table" conf="3"/></port>
+<port protocol="udp" portid="111"><state state="closed" reason="port-unreach" reason_ttl="63"/><service name="rpcbind" method="table" conf="3"/></port>
+<port protocol="udp" portid="123"><state state="closed" reason="port-unreach" reason_ttl="63"/><service name="ntp" method="table" conf="3"/></port>
+<port protocol="udp" portid="137"><state state="closed" reason="port-unreach" reason_ttl="63"/><service name="netbios-ns" method="table" conf="3"/></port>
+<port protocol="udp" portid="161"><state state="closed" reason="port-unreach" reason_ttl="63"/><service name="snmp" method="table" conf="3"/></port>
+<port protocol="udp" portid="500"><state state="open|filtered" reason="no-response" reason_ttl="0"/><service name="isakmp" method="table" conf="3"/></port>
+<port protocol="udp" portid="623"><state state="closed" reason="port-unreach" reason_ttl="63"/><service name="asf-rmcp" method="table" conf="3"/></port>
+<port protocol="udp" portid="1900"><state state="closed" reason="port-unreach" reason_ttl="63"/><service name="upnp" method="table" conf="3"/></port>
+<port protocol="udp" portid="5353"><state state="closed" reason="port-unreach" reason_ttl="63"/><service name="zeroconf" method="table" conf="3"/></port>
+</ports>
+<times srtt="35" rttvar="396" to="100000"/>
+</host>
+<host starttime="1798042663" endtime="1798042733"><status state="up" reason="user-set" reason_ttl="0"/>
+<address addr="192.168.60.20" addrtype="ipv4"/>
+<hostnames>
+</hostnames>
+<ports><port protocol="udp" portid="53"><state state="closed" reason="port-unreach" reason_ttl="63"/><service name="domain" method="table" conf="3"/></port>
+<port protocol="udp" portid="67"><state state="open|filtered" reason="no-response" reason_ttl="0"/><service name="dhcps" method="table" conf="3"/></port>
+<port protocol="udp" portid="69"><state state="closed" reason="port-unreach" reason_ttl="63"/><service name="tftp" method="table" conf="3"/></port>
+<port protocol="udp" portid="111"><state state="closed" reason="port-unreach" reason_ttl="63"/><service name="rpcbind" method="table" conf="3"/></port>
+<port protocol="udp" portid="123"><state state="closed" reason="port-unreach" reason_ttl="63"/><service name="ntp" method="table" conf="3"/></port>
+<port protocol="udp" portid="137"><state state="closed" reason="port-unreach" reason_ttl="63"/><service name="netbios-ns" method="table" conf="3"/></port>
+<port protocol="udp" portid="161"><state state="open|filtered" reason="no-response" reason_ttl="0"/><service name="snmp" method="table" conf="3"/></port>
+<port protocol="udp" portid="500"><state state="open|filtered" reason="no-response" reason_ttl="0"/><service name="isakmp" method="table" conf="3"/></port>
+<port protocol="udp" portid="623"><state state="closed" reason="port-unreach" reason_ttl="63"/><service name="asf-rmcp" method="table" conf="3"/></port>
+<port protocol="udp" portid="1900"><state state="closed" reason="port-unreach" reason_ttl="63"/><service name="upnp" method="table" conf="3"/></port>
+<port protocol="udp" portid="5353"><state state="open|filtered" reason="no-response" reason_ttl="0"/><service name="zeroconf" method="table" conf="3"/></port>
+</ports>
+<times srtt="39" rttvar="918" to="100000"/>
+</host>
+<host starttime="1798042663" endtime="1798042733"><status state="up" reason="user-set" reason_ttl="0"/>
+<address addr="192.168.60.1" addrtype="ipv4"/>
+<hostnames>
+</hostnames>
+<ports><port protocol="udp" portid="53"><state state="open|filtered" reason="no-response" reason_ttl="0"/><service name="domain" method="table" conf="3"/></port>
+<port protocol="udp" portid="67"><state state="open|filtered" reason="no-response" reason_ttl="0"/><service name="dhcps" method="table" conf="3"/></port>
+<port protocol="udp" portid="69"><state state="open|filtered" reason="no-response" reason_ttl="0"/><service name="tftp" method="table" conf="3"/></port>
+<port protocol="udp" portid="111"><state state="open|filtered" reason="no-response" reason_ttl="0"/><service name="rpcbind" method="table" conf="3"/></port>
+<port protocol="udp" portid="123"><state state="open|filtered" reason="no-response" reason_ttl="0"/><service name="ntp" method="table" conf="3"/></port>
+<port protocol="udp" portid="137"><state state="open|filtered" reason="no-response" reason_ttl="0"/><service name="netbios-ns" method="table" conf="3"/></port>
+<port protocol="udp" portid="161"><state state="open|filtered" reason="no-response" reason_ttl="0"/><service name="snmp" method="table" conf="3"/></port>
+<port protocol="udp" portid="500"><state state="open|filtered" reason="no-response" reason_ttl="0"/><service name="isakmp" method="table" conf="3"/></port>
+<port protocol="udp" portid="623"><state state="open|filtered" reason="no-response" reason_ttl="0"/><service name="asf-rmcp" method="table" conf="3"/></port>
+<port protocol="udp" portid="1900"><state state="open|filtered" reason="no-response" reason_ttl="0"/><service name="upnp" method="table" conf="3"/></port>
+<port protocol="udp" portid="5353"><state state="open|filtered" reason="no-response" reason_ttl="0"/><service name="zeroconf" method="table" conf="3"/></port>
+</ports>
+</host>
+<runstats><finished time="1798042733" timestr="Wed Dec 23 16:18:53 2026" summary="Nmap done at Wed Dec 23 16:18:53 2026; 4 IP addresses (4 hosts up) scanned in 69.89 seconds" elapsed="69.89" exit="success"/><hosts up="4" down="0" total="4"/>
+</runstats>
+</nmaprun>

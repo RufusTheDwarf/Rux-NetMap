@@ -1,0 +1,6 @@
+Name,Status,Tenant,Site,Location,Rack,Role,Manufacturer,Type,IP Address,Serial number,Platform,Tags,Description
+sw-core-01,Active,Informatique,Lausanne,Server room,R1,Access Switch,Cisco,C9300-24T,192.168.42.2/24,FOC0000X0AB,Cisco IOS XE,"core,prod",Two units in one stack
+nas-01,Active,,Lausanne,Server room,R2,Storage,Synology,DS920+,192.168.42.9/24,,,,
+prn-lobby,Planned,,Lausanne,,,Office printer,HP,LaserJet M404dn,192.168.42.30/24,,,,
+pdu-01,Active,,Lausanne,Server room,R1,PDU,APC,AP7921B,,,,,
+ups-01,Active,,Lausanne,Server room,R1,UPS,APC,SMT1500,192.168.42.31/24,,,,

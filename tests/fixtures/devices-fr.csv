@@ -1,0 +1,9 @@
+Inventaire du site;;;;;;;;;;;;;
+Mis à jour le 12.11.2026;;;;;;;;;;;;;
+
+Nom;Adresse IP;Adresse MAC;Fabricant;Modèle;N° de série;Type;Système d’exploitation;Salle;Responsable;Criticité;Étiquettes;Remarques;VLAN
+nas-01;192.168.42.9;00:11:32:AA:BB:CC;Synology;DS920+;SN0001;NAS;DSM 7.2;Salle serveurs;Éloïse Rochat;Critique;sauvegarde, prod;"Copie chaque nuit
+Restauration testée en mai";10
+Imprimante du hall;192.168.42.30;3c-d9-2b-00-00-30;HP;LaserJet;;Imprimante laser;;Hall;;faible;;;VLAN 20
+pc-direction;DHCP;1866.da00.0041;Dell;;;PC portable;;Étage 2;;;;;
+srv-web;192.168.42.40 192.168.42.41;;;;;Serveur;;;;;;;

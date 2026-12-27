@@ -1,0 +1,5 @@
+﻿record_type;scan_id;status;interface;cidr;started;ended;target_count;checked;observed;requested_ports;ip;mac;hostname;vendor;method;latency_ms;first_seen;last_seen;ports
+scan;b0d1c6c2;completed;Ethernet;192.168.42.0/27;2026-03-14T09:00:00.000Z;2026-03-14T09:00:42.000Z;30;30;3;80,443;;;;;;;;;
+device;b0d1c6c2;completed;Ethernet;192.168.42.0/27;2026-03-14T09:00:00.000Z;2026-03-14T09:00:42.000Z;30;30;3;80,443;192.168.42.1;48:8F:5A:00:00:01;passerelle.lan;Routerboard.com;ARP;1;2025-11-02T18:20:00.000Z;2026-03-14T09:00:03.000Z;80=open, 443=refused
+device;b0d1c6c2;completed;Ethernet;192.168.42.0/27;2026-03-14T09:00:00.000Z;2026-03-14T09:00:42.000Z;30;30;3;80,443;192.168.42.9;00:11:32:AA:BB:CC;nas-école.lan;Synology Incorporated;ARP;2;2025-12-24T07:00:00.000Z;2026-03-14T09:00:05.000Z;80=refused, 443=open
+device;b0d1c6c2;completed;Ethernet;192.168.42.0/27;2026-03-14T09:00:00.000Z;2026-03-14T09:00:42.000Z;30;30;3;80,443;192.168.42.20;;;;local;;2026-03-14T09:00:01.000Z;2026-03-14T09:00:01.000Z;80=indeterminate, 443=indeterminate

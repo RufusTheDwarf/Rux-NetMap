@@ -1,33 +1,68 @@
 # -*- mode: python ; coding: utf-8 -*-
-# RUX — Onlyrutsuu
+"""PyInstaller: one folder with the interface and the command line, which share their libraries.
+
+scripts/package.py runs this file in an environment that only holds the versions of build/requirements.txt and the
+wheel that was just built. It then adds the licences and tries both programs.
+"""
+import json
+import os
 import sys
 from importlib.metadata import distribution
 from pathlib import Path
 
-root = Path(SPECPATH).resolve().parent
-assets = [(str(root / "data" / name), "data")
-          for name in ("oui.csv", "NOTICE.txt", "rux.ico")]
-assets.append((str(root / "data" / "licenses"), "data/licenses"))
-for package in ("PySide6-Essentials", "shiboken6", "pyinstaller"):
-    dist = distribution(package)
-    for item in dist.files or ():
-        if not any(part.endswith(".dist-info") for part in item.parts):
-            continue
-        if item.name.lower().startswith(("license", "copying", "notice")) or "licenses" in item.parts:
-            src = Path(dist.locate_file(item))
-            if src.is_file():
-                # Preserve the path so third-party notices with identical names survive.
-                dest = Path("data/distributions") / package / Path(str(item)).parent
-                assets.append((str(src), str(dest)))
-python_license = Path(sys.base_prefix) / "LICENSE.txt"
-if python_license.is_file():
-    assets.append((str(python_license), "data/distributions/cpython"))
+import PyInstaller
+import ruxnetmap
+from PyInstaller.utils.hooks import collect_data_files, collect_submodules
+from ruxnetmap.core.i18n import LANGUAGES
 
-a = Analysis([str(root / "main.py")], pathex=[str(root)], datas=assets,
-             binaries=[], hiddenimports=[], hookspath=[], runtime_hooks=[],
-             excludes=["PyQt5", "PyQt6", "PySide2", "tkinter"])
-pyz = PYZ(a.pure)
-exe = EXE(pyz, a.scripts, a.binaries, a.datas, [], name="RUX", console=False,
-          debug=False, strip=False, upx=False, uac_admin=False,
-          icon=str(root / "data" / "rux.ico"),
-          version=str(root / "build" / "version_info.txt"))
+here, code = Path(SPECPATH), Path(ruxnetmap.__file__).parent
+sys.path.insert(0, str(here.parent / "scripts"))
+from package import PROGRAMS, WINDOWS, resource
+
+analysis = Analysis(
+    [str(here / "environment.py"), str(code / "__main__.py"), str(code / "ui/app.py")],
+    # The commands, the reports and the formats are imported by name, and the extras only when they are used.
+    hiddenimports=[*collect_submodules("ruxnetmap"), "keyring", "pysnmp"],
+    datas=[*collect_data_files("ruxnetmap"),
+           # "ruxnetmap doctor" reads the versions of the extras.
+           *((str(file.locate()), str(file.parent)) for name in ("PySide6_Essentials", "pysnmp")
+             for file in distribution(name).files if file.name == "METADATA")],
+    hookspath=[str(here / "hooks")],
+    # Nothing uses them here. Readline is under the GPL, and the last two belong to the computer that builds.
+    excludes=["tkinter", "curses", "readline", "pydoc", "setuptools", "_distutils_hack", "PySide6.QtNetwork",
+              "sitecustomize", "usercustomize"])
+
+
+def useful(entry) -> bool:
+    """Leave out the other languages and styles of Qt, its OpenGL without graphics card, and the installation records."""
+    path = Path(entry[0])
+    if "translations" in path.parts:
+        return path.name in {f"qtbase_{language}.qm" for language in LANGUAGES}
+    return not (path.parent.name == "styles" or path.name == "opengl32sw.dll"
+                or path.parts[0].endswith(".dist-info") and path.name not in ("METADATA", "entry_points.txt"))
+
+
+analysis.binaries = [entry for entry in analysis.binaries if useful(entry)]
+analysis.datas = [entry for entry in analysis.datas if useful(entry)]
+pyz = PYZ(analysis.pure)
+
+
+def program(name: str, main: str, left_out: set[str]) -> EXE:
+    return EXE(pyz, [script for script in analysis.scripts if script[0] not in left_out], exclude_binaries=True,
+               name=name, console=main == "__main__", upx=False,
+               icon=str(code / "data/rux.ico") if WINDOWS else None,
+               version=resource(name, Path(workpath)) if WINDOWS else None)
+
+
+line, window = PROGRAMS
+# Qt is only prepared at the start of the interface. The command line loads it when it draws a PDF report.
+folder = COLLECT(program(line, "__main__", {"app", "pyi_rth_pyside6"}), program(window, "app", {"__main__"}),
+                 analysis.binaries, analysis.datas, upx=False, name="Rux-NetMap")
+
+# What was collected, and from where: scripts/sbom.py makes the inventory of the folder with it.
+files = [[f"_internal/{Path(target).as_posix()}", os.__file__ if target == "base_library.zip" else source]
+         for target, source, kind in [*analysis.binaries, *analysis.datas] if kind != "SYMLINK"]
+modules = [source for _name, source, _kind in [*analysis.pure, *analysis.scripts]] + [PyInstaller.__file__]
+suffix = ".exe" if WINDOWS else ""
+Path(workpath, "contents.json").write_text(json.dumps(
+    files + [[name + suffix, source] for name in PROGRAMS for source in modules if os.path.isfile(source)]), "utf-8")

@@ -1,0 +1,47 @@
+# Packages of Linux, on demand and for each version tag. They are kept as artifacts: publishing stays a manual step.
+name: Linux packages
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    # The portable archive needs the glibc of the system that builds it, or a later one.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Libraries of the interface, copied into the portable archive
+        run: >
+          sudo apt-get update && sudo apt-get install --yes --no-install-recommends
+          libegl1 libgl1 libdbus-1-3 libfontconfig1 libfreetype6 libglib2.0-0t64 libwayland-client0 libwayland-cursor0
+          libx11-6 libx11-xcb1 libxkbcommon0 libxkbcommon-x11-0 libxcb-cursor0 libxcb-icccm4 libxcb-image0
+          libxcb-keysyms1 libxcb-randr0 libxcb-render-util0 libxcb-shape0 libxcb-shm0 libxcb-sync1 libxcb-util1
+          libxcb-xfixes0 libxcb-xkb1
+          appstream desktop-file-utils
+      - name: Packages
+        run: python scripts/package.py
+      - name: Menu entry and description
+        run: |
+          tar --extract --file dist/*.tar.xz --directory "$RUNNER_TEMP"
+          cd "$RUNNER_TEMP"/Rux-NetMap-*
+          desktop-file-validate share/applications/rux-netmap.desktop
+          appstreamcli validate --no-net share/metainfo/*.metainfo.xml
+          ./install.sh
+          "$HOME/.local/bin/ruxnetmap" --version
+          ./install.sh --remove
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: linux-x86_64
+          path: dist
+          if-no-files-found: error

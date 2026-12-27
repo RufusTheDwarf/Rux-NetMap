@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Geometry: the sixteen addresses of a /28 on a Hilbert curve, with one /30 marked</title>
+  <path fill="#408598" d="M4 4H12V20H20V4H60V28H44V36H60V60H28V52H52V44H36V20H52V12H28V28H4Z"/>
+  <path fill="#0f9f86" d="M4 36H28V60H20V44H12V60H4Z"/>
+</svg>

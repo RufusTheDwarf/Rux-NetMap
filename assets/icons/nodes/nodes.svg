@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Nodes: a segment that runs through the sheet, with its devices drawn as on the map</title>
+  <path fill="#12303b" d="M4 4H60V60H4Z"/>
+  <path fill="#8fb3bd" d="M8 28V14H14V18H12V28ZM8 36H12V46H14V50H8ZM34 36H38V46H40V50H34Z"/>
+  <path fill="#f2f7f6" d="M14 8H30V24H14ZM14 40H30V56H14ZM40 40H56V56H40Z"/>
+  <path fill="#3ab496" d="M0 28H64V36H0Z"/>
+</svg>

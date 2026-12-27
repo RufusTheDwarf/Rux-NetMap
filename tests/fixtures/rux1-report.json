@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "application": {
+    "name": "RUX",
+    "version": "1.1.0",
+    "author": "Onlyrutsuu"
+  },
+  "scan": {
+    "id": "b0d1c6c2",
+    "status": "completed",
+    "started": "2026-03-14T09:00:00.000Z",
+    "ended": "2026-03-14T09:00:42.000Z",
+    "interface": "Ethernet",
+    "source_ip": "192.168.42.20",
+    "cidr": "192.168.42.0/27",
+    "interface_cidr": "192.168.42.0/24",
+    "target_count": 30,
+    "checked": 30,
+    "observed": 3,
+    "ports": [
+      80,
+      443
+    ],
+    "timeout_ms": 650,
+    "dns_enabled": true,
+    "dns_server": "192.168.42.1",
+    "notices": [
+      "Aucune anomalie."
+    ]
+  },
+  "devices": [
+    {
+      "ip": "192.168.42.1",
+      "mac": "48:8F:5A:00:00:01",
+      "hostname": "passerelle.lan",
+      "vendor": "Routerboard.com",
+      "method": "ARP",
+      "latency_ms": 1,
+      "first_seen": "2025-11-02T18:20:00.000Z",
+      "last_seen": "2026-03-14T09:00:03.000Z",
+      "ports": [
+        {
+          "port": 80,
+          "state": "open"
+        },
+        {
+          "port": 443,
+          "state": "refused"
+        }
+      ]
+    },
+    {
+      "ip": "192.168.42.9",
+      "mac": "00:11:32:AA:BB:CC",
+      "hostname": "nas-école.lan",
+      "vendor": "Synology Incorporated",
+      "method": "ARP",
+      "latency_ms": 2,
+      "first_seen": "2025-12-24T07:00:00.000Z",
+      "last_seen": "2026-03-14T09:00:05.000Z",
+      "ports": [
+        {
+          "port": 80,
+          "state": "refused"
+        },
+        {
+          "port": 443,
+          "state": "open"
+        }
+      ]
+    },
+    {
+      "ip": "192.168.42.20",
+      "mac": null,
+      "hostname": null,
+      "vendor": null,
+      "method": "local",
+      "latency_ms": null,
+      "first_seen": "2026-03-14T09:00:01.000Z",
+      "last_seen": "2026-03-14T09:00:01.000Z",
+      "ports": [
+        {
+          "port": 80,
+          "state": "indeterminate"
+        },
+        {
+          "port": 443,
+          "state": "indeterminate"
+        }
+      ]
+    }
+  ]
+}

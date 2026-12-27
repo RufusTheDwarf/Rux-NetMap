@@ -1,0 +1,382 @@
+{
+ "version": "6.12.1",
+ "components": [
+  {
+   "name": "Adobe Glyph List For New Fonts",
+   "version": "1.7",
+   "licence": "BSD-3-Clause",
+   "systems": [
+    "linux",
+    "windows"
+   ]
+  },
+  {
+   "name": "Anti-aliasing rasterizer from FreeType 2",
+   "version": "",
+   "licence": "FTL",
+   "systems": [
+    "linux",
+    "windows"
+   ]
+  },
+  {
+   "name": "Apache Tika MimeType Definitions",
+   "version": "",
+   "licence": "Apache-2.0",
+   "systems": [
+    "linux",
+    "windows"
+   ]
+  },
+  {
+   "name": "BLAKE2 (reference implementation)",
+   "version": "",
+   "licence": "CC0-1.0",
+   "systems": [
+    "linux",
+    "windows"
+   ]
+  },
+  {
+   "name": "D3D12 Memory Allocator",
+   "version": "3.1.0",
+   "licence": "MIT",
+   "systems": [
+    "windows"
+   ]
+  },
+  {
+   "name": "Data Compression Library (zlib)",
+   "version": "1.4",
+   "licence": "Zlib",
+   "systems": [
+    "windows"
+   ]
+  },
+  {
+   "name": "Easing Equations by Robert Penner",
+   "version": "",
+   "licence": "BSD-3-Clause",
+   "systems": [
+    "linux",
+    "windows"
+   ]
+  },
+  {
+   "name": "Efficient Binary-Decimal and Decimal-Binary Conversion Routines for IEEE Doubles",
+   "version": "3.4.0",
+   "licence": "BSD-3-Clause",
+   "systems": [
+    "linux",
+    "windows"
+   ]
+  },
+  {
+   "name": "Emoji Segmenter",
+   "version": "0.4.0",
+   "licence": "Apache-2.0",
+   "systems": [
+    "linux",
+    "windows"
+   ]
+  },
+  {
+   "name": "forkfd",
+   "version": "",
+   "licence": "MIT",
+   "systems": [
+    "linux"
+   ]
+  },
+  {
+   "name": "Freetype 2",
+   "version": "2.15.0",
+   "licence": "FTL",
+   "systems": [
+    "windows"
+   ]
+  },
+  {
+   "name": "Freetype 2 - Bitmap Distribution Format (BDF) support",
+   "version": "",
+   "licence": "MIT",
+   "systems": [
+    "windows"
+   ]
+  },
+  {
+   "name": "Freetype 2 - Portable Compiled Format (PCF) support",
+   "version": "",
+   "licence": "MIT AND MIT-open-group",
+   "systems": [
+    "windows"
+   ]
+  },
+  {
+   "name": "Freetype 2 - zlib",
+   "version": "",
+   "licence": "Zlib",
+   "systems": [
+    "windows"
+   ]
+  },
+  {
+   "name": "HarfBuzz-NG",
+   "version": "15.1.0",
+   "licence": "MIT",
+   "systems": [
+    "linux",
+    "windows"
+   ]
+  },
+  {
+   "name": "libdbus-1 headers",
+   "version": "1.13.12",
+   "licence": "AFL-2.1",
+   "systems": [
+    "linux",
+    "windows"
+   ]
+  },
+  {
+   "name": "LibPNG",
+   "version": "1.6.59",
+   "licence": "Libpng AND libpng-2.0",
+   "systems": [
+    "linux",
+    "windows"
+   ]
+  },
+  {
+   "name": "MD4",
+   "version": "",
+   "licence": "CC0-1.0",
+   "systems": [
+    "linux",
+    "windows"
+   ]
+  },
+  {
+   "name": "MD4C",
+   "version": "0.6.0",
+   "licence": "MIT",
+   "systems": [
+    "linux",
+    "windows"
+   ]
+  },
+  {
+   "name": "MD5",
+   "version": "",
+   "licence": "CC0-1.0",
+   "systems": [
+    "linux",
+    "windows"
+   ]
+  },
+  {
+   "name": "Mipmap generator for D3D12",
+   "version": "0aa79bad78992da0b6a8279ddb9002c1753cb849",
+   "licence": "MIT",
+   "systems": [
+    "windows"
+   ]
+  },
+  {
+   "name": "OpenGL ES 2 Headers",
+   "version": "",
+   "licence": "MIT",
+   "systems": [
+    "linux",
+    "windows"
+   ]
+  },
+  {
+   "name": "OpenGL Headers",
+   "version": "",
+   "licence": "MIT",
+   "systems": [
+    "linux",
+    "windows"
+   ]
+  },
+  {
+   "name": "PCRE2",
+   "version": "10.49",
+   "licence": "LicenseRef-BSD-3-Clause-with-PCRE2-Binary-Like-Packages-Exception",
+   "systems": [
+    "linux",
+    "windows"
+   ]
+  },
+  {
+   "name": "PCRE2 - Stack-less Just-In-Time Compiler",
+   "version": "10.49",
+   "licence": "BSD-2-Clause",
+   "systems": [
+    "linux",
+    "windows"
+   ]
+  },
+  {
+   "name": "Secure Hash Algorithm SHA-1",
+   "version": "",
+   "licence": "LicenseRef-SHA1-Public-Domain",
+   "systems": [
+    "linux",
+    "windows"
+   ]
+  },
+  {
+   "name": "Secure Hash Algorithm SHA-3 - brg_endian",
+   "version": "1.0.0",
+   "licence": "BSD-2-Clause",
+   "systems": [
+    "linux",
+    "windows"
+   ]
+  },
+  {
+   "name": "Secure Hash Algorithm SHA-3 - Keccak",
+   "version": "3.2",
+   "licence": "CC0-1.0",
+   "systems": [
+    "linux",
+    "windows"
+   ]
+  },
+  {
+   "name": "Secure Hash Algorithms SHA-384 and SHA-512",
+   "version": "",
+   "licence": "BSD-3-Clause",
+   "systems": [
+    "linux",
+    "windows"
+   ]
+  },
+  {
+   "name": "SipHash Algorithm",
+   "version": "",
+   "licence": "CC0-1.0",
+   "systems": [
+    "linux",
+    "windows"
+   ]
+  },
+  {
+   "name": "Smooth Scaling Algorithm",
+   "version": "",
+   "licence": "BSD-2-Clause AND Imlib2",
+   "systems": [
+    "linux",
+    "windows"
+   ]
+  },
+  {
+   "name": "sRGB color profile icc file",
+   "version": "",
+   "licence": "LicenseRef-ICC-License",
+   "systems": [
+    "linux",
+    "windows"
+   ]
+  },
+  {
+   "name": "TinyCBOR",
+   "version": "7.1",
+   "licence": "MIT",
+   "systems": [
+    "linux",
+    "windows"
+   ]
+  },
+  {
+   "name": "tl::expected",
+   "version": "41d3e1f48d682992a2230b2a715bca38b848b269",
+   "licence": "CC0-1.0",
+   "systems": [
+    "linux",
+    "windows"
+   ]
+  },
+  {
+   "name": "Unicode Character Database (UCD)",
+   "version": "36",
+   "licence": "Unicode-3.0",
+   "systems": [
+    "linux",
+    "windows"
+   ]
+  },
+  {
+   "name": "Unicode Common Locale Data Repository (CLDR)",
+   "version": "48.2",
+   "licence": "Unicode-3.0",
+   "systems": [
+    "linux",
+    "windows"
+   ]
+  },
+  {
+   "name": "Vulkan API Registry",
+   "version": "1.4.308",
+   "licence": "MIT",
+   "systems": [
+    "linux",
+    "windows"
+   ]
+  },
+  {
+   "name": "Vulkan Memory Allocator",
+   "version": "3.3.0",
+   "licence": "MIT",
+   "systems": [
+    "linux",
+    "windows"
+   ]
+  },
+  {
+   "name": "WebGradients",
+   "version": "",
+   "licence": "MIT",
+   "systems": [
+    "linux",
+    "windows"
+   ]
+  },
+  {
+   "name": "Wintab API",
+   "version": "",
+   "licence": "LicenseRef-Lcs-Telegraphics",
+   "systems": [
+    "windows"
+   ]
+  },
+  {
+   "name": "X Server helper",
+   "version": "",
+   "licence": "X11 AND HPND",
+   "systems": [
+    "linux",
+    "windows"
+   ]
+  },
+  {
+   "name": "XCB-XInput",
+   "version": "",
+   "licence": "MIT",
+   "systems": [
+    "linux"
+   ]
+  },
+  {
+   "name": "XSVG",
+   "version": "0.2.1",
+   "licence": "HPND-sell-variant",
+   "systems": [
+    "linux",
+    "windows"
+   ]
+  }
+ ]
+}

@@ -1,19 +1,19 @@
-# UTF-8 · RUX · Onlyrutsuu
+# Properties of a Windows program, as the explorer and the task manager display them.
+# scripts/package.py completes the words in braces.
 VSVersionInfo(
-  ffi=FixedFileInfo(filevers=(1, 1, 0, 0), prodvers=(1, 1, 0, 0),
-                    mask=0x3f, flags=0x0, OS=0x40004, fileType=1, subtype=0, date=(0, 0)),
+  ffi=FixedFileInfo(filevers={numbers}, prodvers={numbers}, mask=0x3f, flags={flags}, OS=0x40004,
+                    fileType=1, subtype=0, date=(0, 0)),
   kids=[
-    StringFileInfo([StringTable("040c04b0", [
+    StringFileInfo([StringTable("040904B0", [
       StringStruct("CompanyName", "Onlyrutsuu"),
-      StringStruct("Author", "Onlyrutsuu"),
-      StringStruct("FileDescription", "RUX · Inventaire réseau local"),
-      StringStruct("FileVersion", "1.1.0.0"),
-      StringStruct("InternalName", "RUX"),
+      StringStruct("FileDescription", "{description}"),
+      StringStruct("FileVersion", "{version}"),
+      StringStruct("InternalName", "{name}"),
       StringStruct("LegalCopyright", "© 2026 Onlyrutsuu"),
-      StringStruct("OriginalFilename", "RUX.exe"),
-      StringStruct("ProductName", "RUX"),
-      StringStruct("ProductVersion", "1.1.0")
+      StringStruct("OriginalFilename", "{name}.exe"),
+      StringStruct("ProductName", "Rux-NetMap"),
+      StringStruct("ProductVersion", "{version}")
     ])]),
-    VarFileInfo([VarStruct("Translation", [1036, 1200])])
+    VarFileInfo([VarStruct("Translation", [1033, 1200])])
   ]
 )
